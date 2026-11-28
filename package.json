@@ -53,7 +53,7 @@
     "node": ">=26"
   },
   "devDependencies": {
-    "@changesets/changelog-github": "^1.0.1",
+    "@changesets/changelog-github": "^2.0.0",
     "@changesets/cli": "^3.0.3",
     "@mdx-js/mdx": "^3",
     "@sveltejs/vite-plugin-svelte": "^7.3.1",
