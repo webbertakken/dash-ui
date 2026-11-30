@@ -1,3 +1,4 @@
+import type { ComboboxOption } from '@w5-ui/react'
 import {
   Card,
   Button,
@@ -34,7 +35,6 @@ import {
   ContextualHelp,
   toast,
 } from '@w5-ui/react'
-import type { ComboboxOption } from '@w5-ui/react'
 import { useState, type ReactNode } from 'react'
 
 const TAB_NAMES = [

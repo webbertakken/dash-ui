@@ -1,5 +1,5 @@
-import { useState, useId } from 'react'
 import type { KeyboardEvent, ChangeEvent } from 'react'
+import { useState, useId } from 'react'
 
 export interface NumberInputProps {
   label?: string

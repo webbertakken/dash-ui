@@ -1,3 +1,10 @@
+import type {
+  SunburstNode,
+  RadialBarItem,
+  StackedBarSeries,
+  SwitchPort,
+  TransferListItem,
+} from '@w5-ui/react'
 import {
   Card,
   Button,
@@ -9,13 +16,6 @@ import {
   StackedBarChart,
   SwitchPortGrid,
   TransferList,
-} from '@w5-ui/react'
-import type {
-  SunburstNode,
-  RadialBarItem,
-  StackedBarSeries,
-  SwitchPort,
-  TransferListItem,
 } from '@w5-ui/react'
 import { useState } from 'react'
 import { PORT_STATES } from '../data.js'

@@ -1,5 +1,5 @@
-import { useState, useRef } from 'react'
 import type { KeyboardEvent } from 'react'
+import { useState, useRef } from 'react'
 
 export interface SegmentOption {
   value: string

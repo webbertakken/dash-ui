@@ -1,5 +1,5 @@
-import { useId, useRef, useState } from 'react'
 import type { KeyboardEvent, ChangeEvent } from 'react'
+import { useId, useRef, useState } from 'react'
 
 export interface TimePickerProps {
   label?: string

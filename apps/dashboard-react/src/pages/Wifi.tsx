@@ -1,3 +1,4 @@
+import type { MirroredBarItem, RidgelineSeries, HorizonSeries, SortableItem } from '@w5-ui/react'
 import {
   Card,
   Button,
@@ -14,7 +15,6 @@ import {
   RidgelinePlot,
   HorizonChart,
 } from '@w5-ui/react'
-import type { MirroredBarItem, RidgelineSeries, HorizonSeries, SortableItem } from '@w5-ui/react'
 import { useState } from 'react'
 import { SSIDS } from '../data.js'
 

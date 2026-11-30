@@ -1,5 +1,5 @@
-import { useId, useRef, useState } from 'react'
 import type { ClipboardEvent, KeyboardEvent } from 'react'
+import { useId, useRef, useState } from 'react'
 
 export interface OTPInputProps {
   label?: string

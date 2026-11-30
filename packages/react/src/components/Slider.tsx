@@ -1,5 +1,5 @@
-import { useState, useId } from 'react'
 import type { ChangeEvent, CSSProperties } from 'react'
+import { useState, useId } from 'react'
 
 export interface SliderProps {
   label?: string

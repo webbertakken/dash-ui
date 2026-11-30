@@ -1,3 +1,4 @@
+import type { TimeRangeId, DateRange, LogEntry, FilterField, FilterRule } from '@w5-ui/react'
 import {
   Button,
   SearchBox,
@@ -11,7 +12,6 @@ import {
   FilterBuilder,
   Tooltip,
 } from '@w5-ui/react'
-import type { TimeRangeId, DateRange, LogEntry, FilterField, FilterRule } from '@w5-ui/react'
 import { useState, useMemo } from 'react'
 import { LOG_ROWS } from '../data.js'
 

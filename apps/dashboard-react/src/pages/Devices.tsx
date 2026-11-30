@@ -1,3 +1,4 @@
+import type { ActionMenuItem, KanbanColumn, ColumnDef } from '@w5-ui/react'
 import {
   Button,
   SearchBox,
@@ -18,7 +19,6 @@ import {
   KanbanBoard,
   ColumnToggle,
 } from '@w5-ui/react'
-import type { ActionMenuItem, KanbanColumn, ColumnDef } from '@w5-ui/react'
 import { useState, useMemo } from 'react'
 import { DEVICES, type DeviceRow } from '../data.js'
 

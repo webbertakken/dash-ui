@@ -1,4 +1,5 @@
 import type { PillVariant } from '@w5-ui/react'
+import type { SankeyNode, SankeyLink, StreamSeries, RankedItem } from '@w5-ui/react'
 import {
   Card,
   Pill,
@@ -21,7 +22,6 @@ import {
   AvatarGroup,
   RankedList,
 } from '@w5-ui/react'
-import type { SankeyNode, SankeyLink, StreamSeries, RankedItem } from '@w5-ui/react'
 import { useState } from 'react'
 import { DASHBOARD_DEVICES, DASHBOARD_ALARMS } from '../data.js'
 

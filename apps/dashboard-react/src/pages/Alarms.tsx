@@ -1,4 +1,11 @@
 import type { PillVariant } from '@w5-ui/react'
+import type {
+  Notification,
+  TimelineEvent,
+  TimeSeriesAnnotation,
+  ActivityItem,
+  GroupedListGroup,
+} from '@w5-ui/react'
 import {
   Alert,
   Badge,
@@ -13,13 +20,6 @@ import {
   AnnotatedTimeSeries,
   ActivityFeed,
   GroupedList,
-} from '@w5-ui/react'
-import type {
-  Notification,
-  TimelineEvent,
-  TimeSeriesAnnotation,
-  ActivityItem,
-  GroupedListGroup,
 } from '@w5-ui/react'
 import { useState } from 'react'
 

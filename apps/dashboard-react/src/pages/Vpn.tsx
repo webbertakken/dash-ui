@@ -1,3 +1,12 @@
+import type {
+  FunnelSegment,
+  UptimeSeries,
+  DumbbellItem,
+  ErrorBandSeries,
+  ArcNode,
+  ArcLink,
+  CdfSeries,
+} from '@w5-ui/react'
 import {
   Card,
   Button,
@@ -12,15 +21,6 @@ import {
   CumulativeDistribution,
   ExpandableRow,
   StatusRing,
-} from '@w5-ui/react'
-import type {
-  FunnelSegment,
-  UptimeSeries,
-  DumbbellItem,
-  ErrorBandSeries,
-  ArcNode,
-  ArcLink,
-  CdfSeries,
 } from '@w5-ui/react'
 import { useState } from 'react'
 
