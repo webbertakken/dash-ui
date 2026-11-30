@@ -1,3 +1,12 @@
+import type {
+  MultiSelectOption,
+  BumpSeries,
+  MarimekkoColumn,
+  CirclePackItem,
+  VennSet,
+  VennIntersection,
+  SelectionToolbarAction,
+} from '@w5-ui/react'
 import {
   SearchBox,
   Tabs,
@@ -12,15 +21,6 @@ import {
   VennDiagram,
   VirtualList,
   SelectionToolbar,
-} from '@w5-ui/react'
-import type {
-  MultiSelectOption,
-  BumpSeries,
-  MarimekkoColumn,
-  CirclePackItem,
-  VennSet,
-  VennIntersection,
-  SelectionToolbarAction,
 } from '@w5-ui/react'
 import { useState } from 'react'
 import { CLIENTS } from '../data.js'

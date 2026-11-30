@@ -1,5 +1,5 @@
-import { useId, useState } from 'react'
 import type { ChangeEvent } from 'react'
+import { useId, useState } from 'react'
 
 export interface PasswordInputProps {
   label?: string

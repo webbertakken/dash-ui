@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect, useId, useLayoutEffect } from 'react'
 import type { KeyboardEvent } from 'react'
+import { useState, useRef, useEffect, useId, useLayoutEffect } from 'react'
 import { computeMenuPosition } from './menu-position'
 
 /** Space kept between the menu and every viewport edge. */

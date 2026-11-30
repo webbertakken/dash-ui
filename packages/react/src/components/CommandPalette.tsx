@@ -1,5 +1,5 @@
-import { useState, useRef, useId, useEffect, type ReactNode } from 'react'
 import type { KeyboardEvent } from 'react'
+import { useState, useRef, useId, useEffect, type ReactNode } from 'react'
 import { Kbd } from './Kbd.js'
 
 export interface CommandItem {

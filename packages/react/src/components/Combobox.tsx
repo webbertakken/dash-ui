@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect, useId } from 'react'
 import type { ChangeEvent, KeyboardEvent } from 'react'
+import { useState, useRef, useEffect, useId } from 'react'
 
 export interface ComboboxOption {
   value: string

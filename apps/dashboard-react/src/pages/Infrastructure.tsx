@@ -1,3 +1,11 @@
+import type {
+  GanttTask,
+  SparklineMatrixRow,
+  QuadrantPoint,
+  FlameNode,
+  ToggleGroupOption,
+  StackedProgressSegment,
+} from '@w5-ui/react'
 import {
   Card,
   Button,
@@ -17,14 +25,6 @@ import {
   ToggleGroup,
   StackedProgress,
   Tooltip,
-} from '@w5-ui/react'
-import type {
-  GanttTask,
-  SparklineMatrixRow,
-  QuadrantPoint,
-  FlameNode,
-  ToggleGroupOption,
-  StackedProgressSegment,
 } from '@w5-ui/react'
 import { useState } from 'react'
 

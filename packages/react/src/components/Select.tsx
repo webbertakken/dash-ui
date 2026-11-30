@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect, useId } from 'react'
 import type { KeyboardEvent } from 'react'
+import { useState, useRef, useEffect, useId } from 'react'
 
 export interface SelectOption {
   value: string

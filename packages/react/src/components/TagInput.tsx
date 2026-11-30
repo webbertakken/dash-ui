@@ -1,5 +1,5 @@
-import { useId, useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
+import { useId, useRef, useState } from 'react'
 import { Tag } from './Tag.js'
 
 export interface TagInputProps {

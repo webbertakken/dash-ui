@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect, useId, useCallback } from 'react'
 import type { KeyboardEvent } from 'react'
+import { useState, useRef, useEffect, useId, useCallback } from 'react'
 
 export interface MenubarItem {
   id: string

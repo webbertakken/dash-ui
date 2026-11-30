@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState } from 'react'
 import type { HTMLAttributes, KeyboardEvent, ReactNode } from 'react'
+import { useCallback, useRef, useState } from 'react'
 
 /**
  * TreeBrowser - React mirror of the Svelte `@w5-ui/svelte` component

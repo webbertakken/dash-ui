@@ -1,5 +1,5 @@
-import { useId } from 'react'
 import type { InputHTMLAttributes, ReactNode } from 'react'
+import { useId } from 'react'
 import { SearchIcon } from '../icons.js'
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {}

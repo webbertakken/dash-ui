@@ -1,3 +1,4 @@
+import type { TreeNode, ContextMenuEntry, DendrogramNode } from '@w5-ui/react'
 import {
   Button,
   IconButton,
@@ -10,7 +11,6 @@ import {
   ContextMenu,
   Dendrogram,
 } from '@w5-ui/react'
-import type { TreeNode, ContextMenuEntry, DendrogramNode } from '@w5-ui/react'
 import { useEffect, useRef, useState, useMemo } from 'react'
 import { NODES, LINKS, NODE_LABEL, type TopologyNode } from '../data.js'
 

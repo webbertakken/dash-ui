@@ -1,5 +1,5 @@
-import { useId, useRef, useState } from 'react'
 import type { ReactNode, ClipboardEvent, KeyboardEvent, ChangeEvent } from 'react'
+import { useId, useRef, useState } from 'react'
 
 export interface IPInputProps {
   label?: string

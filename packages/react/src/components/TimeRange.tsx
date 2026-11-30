@@ -1,5 +1,5 @@
-import { useState, useRef, useEffect, useId } from 'react'
 import type { KeyboardEvent } from 'react'
+import { useState, useRef, useEffect, useId } from 'react'
 
 const PRESETS = [
   { id: '1h', label: 'Last 1 hour', short: 'Last 1 h' },
