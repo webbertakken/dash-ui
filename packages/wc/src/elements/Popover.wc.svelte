@@ -6,12 +6,13 @@
     label = undefined,
     variant = 'ghost',
     title = undefined,
+    ariaLabel = undefined,
     placement = 'bottom-start',
     open = false,
     width = 'sm'
   } = $props();
 </script>
 
-<Original {label} {variant} {title} {placement} {open} {width}>
+<Original {label} {variant} {title} {ariaLabel} {placement} {open} {width}>
   <slot />
 </Original>

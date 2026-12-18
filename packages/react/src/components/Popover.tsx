@@ -6,6 +6,8 @@ export interface PopoverProps {
   label: string
   variant?: 'ghost' | 'primary'
   title?: string
+  /** Names the dialog when it has no visible `title` (a title names it instead). */
+  ariaLabel?: string
   children: ReactNode
   placement?: PopoverPlacement
 }
@@ -17,6 +19,7 @@ export function Popover({
   label,
   variant = 'ghost',
   title,
+  ariaLabel,
   children,
   placement = 'bottom-start',
 }: PopoverProps) {
@@ -87,6 +90,7 @@ export function Popover({
           ref={panelRef}
           role="dialog"
           aria-labelledby={title ? titleId : undefined}
+          aria-label={title ? undefined : ariaLabel}
           className={`popover popover-${placement}`}
           tabIndex={-1}
         >
