@@ -13,6 +13,11 @@
     label: string;
     variant?: 'ghost' | 'primary';
     title?: string | undefined;
+    /**
+     * Names the dialog when it has no visible `title` (a title names it
+     * instead). A dialog with neither has no accessible name.
+     */
+    ariaLabel?: string | undefined;
     placement?: 'bottom-start' | 'bottom-end' | 'bottom';
     /**
      * Panel max-width. `sm` (320px) is the default and suits menus /
@@ -49,6 +54,7 @@
     label,
     variant = 'ghost',
     title = undefined,
+    ariaLabel = undefined,
     placement = 'bottom-start',
     open = $bindable(false),
     width = 'sm',
@@ -200,6 +206,7 @@
       use:portal
       role="dialog"
       aria-labelledby={title ? titleId : undefined}
+      aria-label={title ? undefined : ariaLabel}
       class={`fixed z-[9100] min-w-[200px] ${WIDTH[width]} rounded-[10px] border border-border-3 bg-bg-2 shadow-[0_8px_32px_rgba(0,0,0,0.5)] focus:outline-none`}
       style={`top: ${panelTop}px; left: ${panelLeft}px`}
       tabindex={-1}

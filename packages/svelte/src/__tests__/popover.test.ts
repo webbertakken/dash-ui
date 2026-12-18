@@ -21,3 +21,24 @@ describe('Popover trigger', () => {
     expect(panel.style.top).toBe('136px')
   })
 })
+
+describe('Popover dialog name', () => {
+  async function open(props: Record<string, unknown>) {
+    const { getByRole } = render(Popover, { props: { label: 'Filter', ...props } })
+    await fireEvent.click(getByRole('button', { name: 'Filter' }))
+    await new Promise((r) => setTimeout(r, 0))
+    return document.body.querySelector('[role="dialog"]') as HTMLElement
+  }
+
+  it('names a dialog without a visible title by its ariaLabel', async () => {
+    const panel = await open({ ariaLabel: 'To-dos for spinner' })
+    expect(panel).toHaveAttribute('aria-label', 'To-dos for spinner')
+    expect(panel).not.toHaveAttribute('aria-labelledby')
+  })
+
+  it('lets a visible title name the dialog, over an ariaLabel', async () => {
+    const panel = await open({ title: 'Filters', ariaLabel: 'Unused' })
+    expect(panel).not.toHaveAttribute('aria-label')
+    expect(panel.getAttribute('aria-labelledby')).toBeTruthy()
+  })
+})

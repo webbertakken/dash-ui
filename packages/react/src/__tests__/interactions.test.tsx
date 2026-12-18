@@ -1207,6 +1207,25 @@ describe('Popover', () => {
     fireEvent.click(trigger)
     fireEvent.click(trigger) // closes
   })
+
+  it('names a dialog without a visible title by its ariaLabel, and a title wins', () => {
+    const { unmount } = render(
+      <U.Popover label="a" ariaLabel="To-dos">
+        body
+      </U.Popover>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'a' }))
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-label', 'To-dos')
+    unmount()
+    render(
+      <U.Popover label="b" title="Filters" ariaLabel="Unused">
+        body
+      </U.Popover>,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'b' }))
+    expect(screen.getByRole('dialog')).not.toHaveAttribute('aria-label')
+    expect(screen.getByRole('dialog', { name: 'Filters' })).toBeTruthy()
+  })
 })
 
 describe('ContextualHelp', () => {
