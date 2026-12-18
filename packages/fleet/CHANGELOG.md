@@ -1,5 +1,12 @@
 # @w5-ui/fleet
 
+## 0.3.1
+
+### Patch Changes
+
+- Updated dependencies [[`929c559`](https://github.com/webbertakken/dash-ui/commit/929c5592a0fe5a0ab976d879a950ecf27375468e)]:
+  - @w5-ui/svelte@0.10.0
+
 ## 0.3.0
 
 ### Minor Changes

@@ -1,5 +1,11 @@
 # @w5-ui/react
 
+## 0.10.0
+
+### Minor Changes
+
+- [#144](https://github.com/webbertakken/dash-ui/pull/144) [`929c559`](https://github.com/webbertakken/dash-ui/commit/929c5592a0fe5a0ab976d879a950ecf27375468e) Thanks [@webbertakken](https://github.com/webbertakken)! - Popover: `ariaLabel` names the dialog when it has no visible `title`.
+
 ## 0.9.0
 
 ### Minor Changes
