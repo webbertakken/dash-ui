@@ -106,6 +106,7 @@ export function ResizablePanel({
       </div>
       <div
         role="separator"
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- focusable splitter handle, resized with arrow keys
         tabIndex={0}
         aria-orientation={orientation}
         aria-valuenow={size}
