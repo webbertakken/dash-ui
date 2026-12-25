@@ -9,7 +9,13 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 jobs:
   release:
     name: Version + publish
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    # npm believes a build by its repository, this file's name and this environment, never by its
+    # branch, and the environment accepts `main` alone (CONTRIBUTING.md "Trusted Publishing").
+    environment:
+      name: production
+      deployment: false
     # Trusted Publishing: id-token: write lets `yarn npm publish` (which
     # `changeset publish` runs per package) exchange a short-lived OIDC token
     # for an npm credential. No NPM_TOKEN secret needed. Provenance comes from

@@ -91,10 +91,14 @@ not one per patch.
 ### Trusted Publishing (no secrets)
 
 Each `@w5-ui/*` package has a [Trusted Publisher](https://docs.npmjs.com/trusted-publishers)
-configured on npm that authorises `webbertakken/dash-ui` -> `release.yml` to publish via GitHub
-OIDC. No `NPM_TOKEN` is stored in the repo; `changeset publish` runs `yarn npm publish` per package,
-which exchanges a short-lived OIDC token for a publish credential per run. Provenance attestations
-are signed automatically, as each package sets `publishConfig.provenance`.
+configured on npm that authorises `webbertakken/dash-ui` -> `release.yml` -> environment
+`production` to publish via GitHub OIDC. npm never asks which branch a build ran from, so
+[the environment](https://github.com/webbertakken/dash-ui/settings/environments) accepts the branch
+`main` alone. A new package needs the same three on its npm page.
+
+No `NPM_TOKEN` is stored in the repo; `changeset publish` runs `yarn npm publish` per package, which
+exchanges a short-lived OIDC token for a publish credential per run. Provenance attestations are
+signed automatically, as each package sets `publishConfig.provenance`.
 
 ### Linked packages
 
