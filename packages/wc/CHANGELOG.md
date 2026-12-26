@@ -1,5 +1,13 @@
 # @w5-ui/wc
 
+## 0.10.1
+
+### Patch Changes
+
+- [#150](https://github.com/webbertakken/dash-ui/pull/150) [`46a8469`](https://github.com/webbertakken/dash-ui/commit/46a846933503f0f831629627c65f835432053ed3) Thanks [@webbertakken](https://github.com/webbertakken)! - Topbar: each app button keeps its name on a phone, where its label is hidden.
+- Updated dependencies [[`46a8469`](https://github.com/webbertakken/dash-ui/commit/46a846933503f0f831629627c65f835432053ed3)]:
+  - @w5-ui/svelte@0.10.1
+
 ## 0.10.0
 
 ### Minor Changes
