@@ -18,6 +18,14 @@ describe('Topbar', () => {
     expect(ring).toBeTruthy()
   })
 
+  it('names each app button by itself, as its label hides on a phone', () => {
+    const { getByRole } = render(Topbar, {
+      props: { siteName: 'Demo', activeApp: 'agents' },
+    })
+    for (const label of ['System', 'Instances', 'Agents'])
+      expect(getByRole('button', { name: label }).getAttribute('aria-label')).toBe(label)
+  })
+
   it('switches the status ring colour per status prop', () => {
     for (const [status, cls] of [
       ['ok', 'bg-status-success/18'],
