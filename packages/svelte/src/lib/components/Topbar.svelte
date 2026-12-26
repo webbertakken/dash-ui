@@ -212,6 +212,7 @@
           {a.id === activeApp
             ? 'bg-bg-1 text-text-1'
             : 'bg-transparent text-text-3 hover:text-text-1'}"
+        aria-label={a.label}
         aria-current={a.id === activeApp ? 'page' : undefined}
         onclick={() => { activeApp = a.id; onappchange?.(a.id); }}
       >
