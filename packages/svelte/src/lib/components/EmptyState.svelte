@@ -1,17 +1,12 @@
 <script lang="ts">
   interface Props {
-    title: string;
-    description?: string | undefined;
-    class?: string;
-    action?: import('svelte').Snippet;
+    title: string
+    description?: string | undefined
+    class?: string
+    action?: import('svelte').Snippet
   }
 
-  let {
-    title,
-    description = undefined,
-    class: className = '',
-    action,
-  }: Props = $props();
+  let { title, description = undefined, class: className = '', action }: Props = $props()
 </script>
 
 <div
@@ -26,9 +21,20 @@
     aria-hidden="true"
     focusable="false"
   >
-    <rect x="6" y="11" width="36" height="28" rx="4" stroke="currentColor" stroke-width="1.5"/>
-    <path d="M6 30h10l3 5h10l3-5h10" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-    <path d="M15 20h18M15 25h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+    <rect x="6" y="11" width="36" height="28" rx="4" stroke="currentColor" stroke-width="1.5" />
+    <path
+      d="M6 30h10l3 5h10l3-5h10"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M15 20h18M15 25h12"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      opacity=".4"
+    />
   </svg>
   <p class="m-0 text-14 font-medium text-text-3">{title}</p>
   {#if description}

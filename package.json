@@ -43,7 +43,7 @@
     "prepare": "tsx scripts/dev/ensure-husky.ts"
   },
   "lint-staged": {
-    "*.{json,jsonc,md,yaml,yml,css,html}": "oxfmt --write --no-error-on-unmatched-pattern",
+    "*.{json,jsonc,md,yaml,yml,css,html,svelte}": "oxfmt --write --no-error-on-unmatched-pattern",
     "*.{ts,tsx,js,jsx,mjs,cjs}": [
       "oxfmt --write --no-error-on-unmatched-pattern",
       "oxlint --fix --deny-warnings --report-unused-disable-directives"

@@ -1,32 +1,32 @@
 <script module lang="ts">
-  import { writable } from 'svelte/store';
+  import { writable } from 'svelte/store'
 
-  export type ToastVariant = 'success' | 'info' | 'warn' | 'danger';
+  export type ToastVariant = 'success' | 'info' | 'warn' | 'danger'
 
   interface ToastItem {
-    id: string;
-    message: string;
-    variant: ToastVariant;
+    id: string
+    message: string
+    variant: ToastVariant
   }
 
-  const store = writable<ToastItem[]>([]);
-  let seq = 0;
+  const store = writable<ToastItem[]>([])
+  let seq = 0
 
   function dismiss(id: string) {
-    store.update((prev) => prev.filter((t) => t.id !== id));
+    store.update((prev) => prev.filter((t) => t.id !== id))
   }
 
   export const toast = {
     show(message: string, variant: ToastVariant = 'info') {
-      const id = String(++seq);
-      store.update((prev) => [...prev, { id, message, variant }]);
-      setTimeout(() => dismiss(id), 4000);
+      const id = String(++seq)
+      store.update((prev) => [...prev, { id, message, variant }])
+      setTimeout(() => dismiss(id), 4000)
     },
     success: (msg: string) => toast.show(msg, 'success'),
     warn: (msg: string) => toast.show(msg, 'warn'),
     danger: (msg: string) => toast.show(msg, 'danger'),
     info: (msg: string) => toast.show(msg, 'info'),
-  };
+  }
 </script>
 
 <script lang="ts">
@@ -39,7 +39,7 @@
     warn: 'bg-status-warning/16 border-l-status-warning text-status-warning',
     danger: 'bg-status-danger/16 border-l-status-danger text-status-danger',
     info: 'bg-status-info/16 border-l-brand-05 text-status-info',
-  };
+  }
 </script>
 
 <div
@@ -63,7 +63,12 @@
         aria-label="Dismiss notification"
       >
         <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false">
-          <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path
+            d="M2 2l10 10M12 2L2 12"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
         </svg>
       </button>
     </div>

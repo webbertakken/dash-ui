@@ -1,12 +1,12 @@
 <script lang="ts">
-  import HoverCard from '../../lib/components/HoverCard.svelte';
+  import HoverCard from '../../lib/components/HoverCard.svelte'
 
   interface Props {
-    heading?: string;
-    description?: string;
-    delay?: number;
-    rich?: boolean;
-    useTriggerSnippet?: boolean;
+    heading?: string
+    description?: string
+    delay?: number
+    rich?: boolean
+    useTriggerSnippet?: boolean
   }
   let {
     heading = 'gw-hq',
@@ -14,13 +14,15 @@
     delay = undefined,
     rich = false,
     useTriggerSnippet = false,
-  }: Props = $props();
+  }: Props = $props()
 </script>
 
 {#if useTriggerSnippet}
   <HoverCard {heading} {description} {delay}>
     {#snippet trigger()}<a href="#gw">gw-hq</a>{/snippet}
-    {#snippet content()}{#if rich}<em>preview</em>{/if}{/snippet}
+    {#snippet content()}
+      {#if rich}<em>preview</em>{/if}
+    {/snippet}
   </HoverCard>
 {:else if rich}
   <HoverCard {heading} {delay}>

@@ -1,7 +1,8 @@
-<svelte:options customElement={{ tag: "uni-tree-browser", extend: withShadowStyles }} />
+<svelte:options customElement={{ tag: 'uni-tree-browser', extend: withShadowStyles }} />
+
 <script>
-  import Original from '@w5-ui/svelte/components/TreeBrowser.svelte';
-  import { withShadowStyles } from '../styled.ts';
+  import Original from '@w5-ui/svelte/components/TreeBrowser.svelte'
+  import { withShadowStyles } from '../styled.ts'
   let {
     collections = {},
     items = {},
@@ -12,10 +13,21 @@
     size: _size = 'medium',
     variant = 'folderTree',
     label = undefined,
-    className = ''
-  } = $props();
+    className = '',
+  } = $props()
 </script>
 
-<Original {collections} {items} {rootId} {defaultExpanded} {expanded} {selected} size={_size} {variant} {label} {className}>
+<Original
+  {collections}
+  {items}
+  {rootId}
+  {defaultExpanded}
+  {expanded}
+  {selected}
+  size={_size}
+  {variant}
+  {label}
+  {className}
+>
   <slot />
 </Original>

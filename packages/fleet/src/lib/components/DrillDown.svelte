@@ -11,8 +11,20 @@
    * All mutations go through the injected `FleetApi`; the panel degrades
    * cleanly when a capability is absent.
    */
-  import { AccordionItem, Alert, Button, Card, IconButton, KVTable, Pill, Toggle, Tooltip } from '@w5-ui/svelte'
+  import {
+    AccordionItem,
+    Alert,
+    Button,
+    Card,
+    IconButton,
+    KVTable,
+    Pill,
+    Toggle,
+    Tooltip,
+  } from '@w5-ui/svelte'
   import type { Snippet } from 'svelte'
+  import type { FleetApi } from '../fleet-api.ts'
+  import { isTerminal, stateLabel, stateVariant, stepViews } from '../scenario-progress.ts'
   import type {
     CheckResult,
     Component,
@@ -21,8 +33,6 @@
     ScenarioAction,
     ScenarioRun,
   } from '../types.ts'
-  import type { FleetApi } from '../fleet-api.ts'
-  import { isTerminal, stateLabel, stateVariant, stepViews } from '../scenario-progress.ts'
 
   let {
     component,
@@ -199,12 +209,14 @@
       { label: 'health', value: component.health.kind },
     ]
     if (component.health.kind === 'pm2') rows.push({ label: 'pm2', value: component.health.name })
-    else if (component.health.kind === 'http') rows.push({ label: 'url', value: component.health.url })
+    else if (component.health.kind === 'http')
+      rows.push({ label: 'url', value: component.health.url })
     else if (component.health.kind === 'docker')
       rows.push({ label: 'container', value: component.health.name })
     else if (component.health.kind === 'adb')
       rows.push({ label: 'serial', value: component.health.serial })
-    if (result.latencyMs !== undefined) rows.push({ label: 'latency', value: `${result.latencyMs} ms` })
+    if (result.latencyMs !== undefined)
+      rows.push({ label: 'latency', value: `${result.latencyMs} ms` })
     rows.push({ label: 'last up', value: fmtAgo(result.lastSuccessfulAt) })
     if (result.message) rows.push({ label: 'message', value: result.message })
     if (component.upstreams.length > 0)
@@ -233,7 +245,9 @@
     </div>
     <div class="flex shrink-0 items-center gap-2">
       <Pill variant={STATUS_VARIANT[result.status] ?? 'neutral'}>{result.status}</Pill>
-      <Tooltip label="Close" placement="left"><IconButton aria-label="Close panel" onclick={onClose}>×</IconButton></Tooltip>
+      <Tooltip label="Close" placement="left">
+        <IconButton aria-label="Close panel" onclick={onClose}>×</IconButton>
+      </Tooltip>
     </div>
   </header>
 
@@ -284,7 +298,9 @@
           </label>
         {/if}
         {#if actionMessage}
-          <div class="mt-2"><Alert variant={actionOk ? 'success' : 'danger'}>{actionMessage}</Alert></div>
+          <div class="mt-2">
+            <Alert variant={actionOk ? 'success' : 'danger'}>{actionMessage}</Alert>
+          </div>
         {/if}
       </Card>
     {/if}
@@ -297,7 +313,11 @@
         >
           {#each scenarios as s (s.id)}
             <div class="mt-1">
-              <Button variant="ghost" disabled={scenarioInFlight !== null} onclick={() => handleScenario(s.id)}>
+              <Button
+                variant="ghost"
+                disabled={scenarioInFlight !== null}
+                onclick={() => handleScenario(s.id)}
+              >
                 {scenarioInFlight === s.id ? '…' : s.label}
               </Button>
             </div>
@@ -306,7 +326,9 @@
             {/if}
           {/each}
           {#if scenarioError}
-            <div class="mt-2.5"><Alert variant="danger">scenario failed to start: {scenarioError}</Alert></div>
+            <div class="mt-2.5">
+              <Alert variant="danger">scenario failed to start: {scenarioError}</Alert>
+            </div>
           {/if}
           {#if scenarioRun}
             <div class="mt-2.5">
@@ -321,9 +343,13 @@
                     class="grid border-b border-border-2 py-1 last:border-b-0"
                     style="grid-template-columns: 100px 1fr 60px; gap: 8px;"
                   >
-                    <span class={st.ok ? 'text-status-success' : 'text-status-danger'}>{st.kind}</span>
+                    <span class={st.ok ? 'text-status-success' : 'text-status-danger'}>
+                      {st.kind}
+                    </span>
                     <span class="truncate text-text-3">{st.message}</span>
-                    <span class="text-right text-text-3 tabular-nums">{Math.round(st.durationMs)}ms</span>
+                    <span class="text-right text-text-3 tabular-nums">
+                      {Math.round(st.durationMs)}ms
+                    </span>
                   </li>
                 {/each}
               </ul>
@@ -355,7 +381,9 @@
         {#if logsOpen && logsResult}
           {#if !logsResult.ok}
             <div class="mt-2">
-              <Alert variant="danger">{logsResult.error}{logsResult.details ? ` — ${logsResult.details}` : ''}</Alert>
+              <Alert variant="danger">
+                {logsResult.error}{logsResult.details ? ` — ${logsResult.details}` : ''}
+              </Alert>
             </div>
           {:else}
             {@const hasOut = (logsResult.out?.lines.length ?? 0) > 0}
@@ -363,19 +391,31 @@
             {#if logsResult.out}
               <details class="mt-2" open={hasOut || !hasErr}>
                 <summary class="cursor-pointer select-none text-11 text-text-3">
-                  stdout · <code class="rounded bg-bg-2 px-1.5 py-0.5">{logsResult.out.path}</code>{hasOut ? '' : ' · empty'}
+                  stdout ·
+                  <code class="rounded bg-bg-2 px-1.5 py-0.5">{logsResult.out.path}</code>{hasOut
+                    ? ''
+                    : ' · empty'}
                 </summary>
-                <pre class="mt-1.5 max-h-72 overflow-auto rounded-md border border-border-2 bg-bg-page px-2.5 py-2 text-11 leading-[1.4]">{hasOut
-                    ? logsResult.out.lines.join('\n')
-                    : '(empty — many CLIs log everything to stderr by convention)'}</pre>
+                <pre
+                  class="mt-1.5 max-h-72 overflow-auto rounded-md border border-border-2 bg-bg-page px-2.5 py-2 text-11 leading-[1.4]"
+                  >{
+                    hasOut
+                      ? logsResult.out.lines.join('\n')
+                      : '(empty — many CLIs log everything to stderr by convention)'
+                  }</pre>
               </details>
             {/if}
             {#if logsResult.err}
               <details class="mt-2" open={hasErr}>
                 <summary class="cursor-pointer select-none text-11 text-text-3">
-                  stderr · <code class="rounded bg-bg-2 px-1.5 py-0.5">{logsResult.err.path}</code>{hasErr ? '' : ' · empty'}
+                  stderr ·
+                  <code class="rounded bg-bg-2 px-1.5 py-0.5">{logsResult.err.path}</code>{hasErr
+                    ? ''
+                    : ' · empty'}
                 </summary>
-                <pre class="mt-1.5 max-h-72 overflow-auto rounded-md border border-border-2 bg-bg-page px-2.5 py-2 text-11 leading-[1.4]">{hasErr ? logsResult.err.lines.join('\n') : '(empty)'}</pre>
+                <pre
+                  class="mt-1.5 max-h-72 overflow-auto rounded-md border border-border-2 bg-bg-page px-2.5 py-2 text-11 leading-[1.4]"
+                  >{hasErr ? logsResult.err.lines.join('\n') : '(empty)'}</pre>
               </details>
             {/if}
           {/if}

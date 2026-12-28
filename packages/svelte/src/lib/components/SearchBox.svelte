@@ -1,12 +1,12 @@
 <script lang="ts">
-  import SearchIcon from '../icons/SearchIcon.svelte';
+  import SearchIcon from '../icons/SearchIcon.svelte'
 
   interface Props {
-    placeholder?: string;
-    value?: string;
-    ariaLabel?: string;
-    oninput?: (event: Event) => void;
-    onchange?: (event: Event) => void;
+    placeholder?: string
+    value?: string
+    ariaLabel?: string
+    oninput?: (event: Event) => void
+    onchange?: (event: Event) => void
   }
 
   let {
@@ -15,7 +15,7 @@
     ariaLabel = '',
     oninput,
     onchange,
-  }: Props = $props();
+  }: Props = $props()
 </script>
 
 <div

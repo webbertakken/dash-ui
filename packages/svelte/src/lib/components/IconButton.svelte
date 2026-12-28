@@ -3,15 +3,15 @@
   `<Tooltip label>`, which names an unlabelled icon button after the tooltip.
 -->
 <script lang="ts">
-  import type { Snippet } from 'svelte';
+  import type { Snippet } from 'svelte'
 
   interface Props {
-    type?: 'button' | 'submit' | 'reset';
-    class?: string;
-    style?: string;
-    onclick?: (event: MouseEvent) => void;
-    children?: Snippet;
-    [key: string]: unknown;
+    type?: 'button' | 'submit' | 'reset'
+    class?: string
+    style?: string
+    onclick?: (event: MouseEvent) => void
+    children?: Snippet
+    [key: string]: unknown
   }
 
   // svelte-ignore state_referenced_locally
@@ -22,7 +22,7 @@
     onclick,
     children,
     ...rest
-  }: Props = $props();
+  }: Props = $props()
 </script>
 
 <button

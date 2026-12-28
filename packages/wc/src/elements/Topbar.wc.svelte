@@ -1,7 +1,8 @@
-<svelte:options customElement={{ tag: "uni-topbar", extend: withShadowStyles }} />
+<svelte:options customElement={{ tag: 'uni-topbar', extend: withShadowStyles }} />
+
 <script>
-  import Original from '@w5-ui/svelte/components/Topbar.svelte';
-  import { withShadowStyles } from '../styled.ts';
+  import Original from '@w5-ui/svelte/components/Topbar.svelte'
+  import { withShadowStyles } from '../styled.ts'
   let {
     siteName = undefined,
     activeApp = undefined,
@@ -10,10 +11,19 @@
     notificationCount = 1,
     status = 'ok',
     siteLogo = undefined,
-    siteSwitchable = true
-  } = $props();
+    siteSwitchable = true,
+  } = $props()
 </script>
 
-<Original {siteName} {activeApp} {apps} {initials} {notificationCount} {status} {siteLogo} {siteSwitchable}>
+<Original
+  {siteName}
+  {activeApp}
+  {apps}
+  {initials}
+  {notificationCount}
+  {status}
+  {siteLogo}
+  {siteSwitchable}
+>
   <slot />
 </Original>

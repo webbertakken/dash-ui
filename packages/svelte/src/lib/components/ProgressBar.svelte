@@ -1,20 +1,15 @@
 <script lang="ts">
   interface Props {
-    value: number;
-    label?: string | undefined;
-    valueText?: string | undefined;
-    color?: string;
+    value: number
+    label?: string | undefined
+    valueText?: string | undefined
+    color?: string
   }
 
-  let {
-    value,
-    label = undefined,
-    valueText = undefined,
-    color = '#006FFF',
-  }: Props = $props();
-  let clamped = $derived(Math.max(0, Math.min(100, value)));
-  let displayed = $derived(valueText ?? `${Math.round(clamped)}%`);
-  let hasHeader = $derived(label !== undefined || valueText !== undefined);
+  let { value, label = undefined, valueText = undefined, color = '#006FFF' }: Props = $props()
+  let clamped = $derived(Math.max(0, Math.min(100, value)))
+  let displayed = $derived(valueText ?? `${Math.round(clamped)}%`)
+  let hasHeader = $derived(label !== undefined || valueText !== undefined)
 </script>
 
 <div class="flex flex-col gap-1">

@@ -1,14 +1,14 @@
 <script module lang="ts">
-  let counter = 0;
+  let counter = 0
 </script>
 
 <script lang="ts">
   interface Props {
-    label?: string | undefined;
-    value?: string;
-    disabled?: boolean;
-    class?: string;
-    onchange?: (payload: string) => void;
+    label?: string | undefined
+    value?: string
+    disabled?: boolean
+    class?: string
+    onchange?: (payload: string) => void
   }
 
   let {
@@ -17,65 +17,91 @@
     disabled = false,
     class: className = '',
     onchange,
-  }: Props = $props();
-  const uid = `dash-ui-mac-${++counter}`;
+  }: Props = $props()
+  const uid = `dash-ui-mac-${++counter}`
 
-  const HEX_RE = /^[0-9a-fA-F]{0,2}$/;
-  const FULL_MAC_RE = /^([0-9a-fA-F]{2}[:\-]){5}[0-9a-fA-F]{2}$/;
+  const HEX_RE = /^[0-9a-fA-F]{0,2}$/
+  const FULL_MAC_RE = /^([0-9a-fA-F]{2}[:\-]){5}[0-9a-fA-F]{2}$/
 
   function parseMAC(mac: string): [string, string, string, string, string, string] {
-    const parts = mac.replace(/-/g, ':').split(':');
+    const parts = mac.replace(/-/g, ':').split(':')
     return [
-      parts[0] ?? '00', parts[1] ?? '00', parts[2] ?? '00',
-      parts[3] ?? '00', parts[4] ?? '00', parts[5] ?? '00',
-    ];
+      parts[0] ?? '00',
+      parts[1] ?? '00',
+      parts[2] ?? '00',
+      parts[3] ?? '00',
+      parts[4] ?? '00',
+      parts[5] ?? '00',
+    ]
   }
 
-  let pairs: [string, string, string, string, string, string] = $state(parseMAC(value));
-  let inputs: (HTMLInputElement | null)[] = $state([null, null, null, null, null, null]);
+  let pairs: [string, string, string, string, string, string] = $state(parseMAC(value))
+  let inputs: (HTMLInputElement | null)[] = $state([null, null, null, null, null, null])
 
   function focusAt(i: number) {
-    const el = inputs[i];
-    if (el) { el.focus(); el.select(); }
+    const el = inputs[i]
+    if (el) {
+      el.focus()
+      el.select()
+    }
   }
 
   function commitPair(i: number, raw: string) {
-    if (!HEX_RE.test(raw)) return;
-    pairs[i] = raw.toUpperCase();
-    pairs = pairs as [string, string, string, string, string, string];
-    value = pairs.join(':');
-    onchange?.(value);
-    if (raw.length === 2 && i < 5) setTimeout(() => focusAt(i + 1), 0);
+    if (!HEX_RE.test(raw)) return
+    pairs[i] = raw.toUpperCase()
+    pairs = pairs as [string, string, string, string, string, string]
+    value = pairs.join(':')
+    onchange?.(value)
+    if (raw.length === 2 && i < 5) setTimeout(() => focusAt(i + 1), 0)
   }
 
   function handleKey(i: number, e: KeyboardEvent) {
-    const el = inputs[i]!;
+    const el = inputs[i]!
     if (e.key === ':' || e.key === '-') {
-      e.preventDefault();
-      if (i < 5) focusAt(i + 1);
+      e.preventDefault()
+      if (i < 5) focusAt(i + 1)
     } else if (e.key === 'ArrowRight' && el.selectionStart === el.value.length) {
-      if (i < 5) { e.preventDefault(); focusAt(i + 1); }
+      if (i < 5) {
+        e.preventDefault()
+        focusAt(i + 1)
+      }
     } else if (e.key === 'ArrowLeft' && el.selectionStart === 0) {
-      if (i > 0) { e.preventDefault(); focusAt(i - 1); }
+      if (i > 0) {
+        e.preventDefault()
+        focusAt(i - 1)
+      }
     } else if (e.key === 'Backspace' && el.value === '' && i > 0) {
-      e.preventDefault(); focusAt(i - 1);
+      e.preventDefault()
+      focusAt(i - 1)
     }
   }
 
   function handlePaste(e: ClipboardEvent) {
-    const text = e.clipboardData?.getData('text').trim() ?? '';
+    const text = e.clipboardData?.getData('text').trim() ?? ''
     if (FULL_MAC_RE.test(text)) {
-      e.preventDefault();
-      const normalized = text.replace(/-/g, ':').replace(/:/g, '').match(/.{1,2}/g)?.join(':') ?? text;
-      pairs = normalized.split(':').map((p) => p.toUpperCase()) as [string, string, string, string, string, string];
-      value = pairs.join(':');
-      onchange?.(value);
-      setTimeout(() => focusAt(5), 0);
+      e.preventDefault()
+      const normalized =
+        text
+          .replace(/-/g, ':')
+          .replace(/:/g, '')
+          .match(/.{1,2}/g)
+          ?.join(':') ?? text
+      pairs = normalized.split(':').map((p) => p.toUpperCase()) as [
+        string,
+        string,
+        string,
+        string,
+        string,
+        string,
+      ]
+      value = pairs.join(':')
+      onchange?.(value)
+      setTimeout(() => focusAt(5), 0)
     }
   }
 
   const PAIR_CLS =
-    'w-6 border-0 bg-transparent p-0 text-center font-mono text-13 uppercase text-text-1 outline-none';
+    'w-6 border-0 bg-transparent p-0 text-center font-mono text-13 uppercase text-text-1 outline-none'
 </script>
 
 <div class={className}>

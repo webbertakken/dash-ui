@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Topbar from '../../lib/components/Topbar.svelte';
-  let activeApp = $state('system');
+  import Topbar from '../../lib/components/Topbar.svelte'
+  let activeApp = $state('system')
 </script>
 
 <Topbar siteName="Demo" bind:activeApp>

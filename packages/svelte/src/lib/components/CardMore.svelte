@@ -1,11 +1,11 @@
 <script lang="ts">
   interface Props {
-    href?: string;
-    class?: string;
-    children?: import('svelte').Snippet;
+    href?: string
+    class?: string
+    children?: import('svelte').Snippet
   }
 
-  let { href = undefined, class: className = '', children }: Props = $props();
+  let { href = undefined, class: className = '', children }: Props = $props()
 </script>
 
 <!--

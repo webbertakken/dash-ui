@@ -1,9 +1,6 @@
 <script module lang="ts">
   import type { Snippet } from 'svelte'
-  import type {
-    TreeBrowserData,
-    TreeBrowserNodeType,
-  } from './tree-browser-model'
+  import type { TreeBrowserData, TreeBrowserNodeType } from './tree-browser-model'
 
   export interface TreeBrowserRowContext {
     id: string
@@ -25,8 +22,8 @@
 </script>
 
 <script lang="ts">
-  import TreeBrowserNode from './TreeBrowserNode.svelte'
   import { childIds, hasChildren } from './tree-browser-model'
+  import TreeBrowserNode from './TreeBrowserNode.svelte'
 
   let {
     id,
@@ -40,16 +37,16 @@
     badge,
   }: TreeBrowserNodeProps = $props()
 
-  let node = $derived(
-    type === 'collection' ? data.collections[id] : data.items?.[id],
-  )
+  let node = $derived(type === 'collection' ? data.collections[id] : data.items?.[id])
   let name = $derived(node?.name ?? '')
   let descriptor = $derived(node?.descriptor)
   let isCollection = $derived(type === 'collection')
   let nodeHasChildren = $derived(isCollection && hasChildren(data.collections, id))
   let isExpanded = $derived(expanded.has(id))
   let isSelected = $derived(selected === id)
-  let children = $derived(isCollection ? childIds(data.collections, id) : { collections: [], items: [] })
+  let children = $derived(
+    isCollection ? childIds(data.collections, id) : { collections: [], items: [] },
+  )
   let rowContext = $derived({ id, type, name } as TreeBrowserRowContext)
 </script>
 
@@ -71,7 +68,9 @@
         viewBox="0 0 12 12"
         fill="none"
         aria-hidden="true"
-        class="h-3 w-3 shrink-0 text-text-4 transition-transform duration-100 motion-reduce:transition-none {isExpanded ? 'rotate-90' : ''}"
+        class="h-3 w-3 shrink-0 text-text-4 transition-transform duration-100 motion-reduce:transition-none {isExpanded
+          ? 'rotate-90'
+          : ''}"
       >
         <path
           d="M4 2l4 4-4 4"

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { FleetBoard, DrillDown } from '@w5-ui/fleet'
   import type { ComponentId, Status } from '@w5-ui/fleet'
+  import { FleetBoard, DrillDown } from '@w5-ui/fleet'
   import { COMPONENTS, GROUPS, mockApi, scenariosFor, statusFor } from './demo-data.ts'
 
   let {
@@ -21,12 +21,7 @@
 </script>
 
 <div style="position: relative; height: 620px; width: 100%;">
-  <FleetBoard
-    {components}
-    {groups}
-    statusFor={status}
-    onSelect={(id) => (selected = id)}
-  />
+  <FleetBoard {components} {groups} statusFor={status} onSelect={(id) => (selected = id)} />
   {#if selected}
     {@const component = components.find((c) => c.id === selected)}
     {#if component}

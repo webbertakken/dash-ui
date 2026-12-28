@@ -1,17 +1,17 @@
 <script module lang="ts">
-  export type ResizableOrientation = 'horizontal' | 'vertical';
+  export type ResizableOrientation = 'horizontal' | 'vertical'
 </script>
 
 <script lang="ts">
   interface Props {
-    defaultSize?: number;
-    min?: number;
-    max?: number;
-    orientation?: ResizableOrientation;
-    label?: string;
-    style?: string;
-    first?: import('svelte').Snippet;
-    second?: import('svelte').Snippet;
+    defaultSize?: number
+    min?: number
+    max?: number
+    orientation?: ResizableOrientation
+    label?: string
+    style?: string
+    first?: import('svelte').Snippet
+    second?: import('svelte').Snippet
   }
 
   let {
@@ -23,56 +23,74 @@
     style = '',
     first,
     second,
-  }: Props = $props();
+  }: Props = $props()
 
   // svelte-ignore state_referenced_locally
-  let size = $state(defaultSize);
-  let container = $state<HTMLDivElement | undefined>(undefined);
+  let size = $state(defaultSize)
+  let container = $state<HTMLDivElement | undefined>(undefined)
 
   function clamp(v: number) {
-    return Math.min(max, Math.max(min, v));
+    return Math.min(max, Math.max(min, v))
   }
 
   function onMouseDown(e: MouseEvent) {
-    e.preventDefault();
+    e.preventDefault()
 
     function onMove(me: MouseEvent) {
-      if (!container) return;
-      const rect = container.getBoundingClientRect();
+      if (!container) return
+      const rect = container.getBoundingClientRect()
       const pct =
         orientation === 'vertical'
           ? ((me.clientX - rect.left) / rect.width) * 100
-          : ((me.clientY - rect.top) / rect.height) * 100;
-      size = clamp(Math.round(pct));
+          : ((me.clientY - rect.top) / rect.height) * 100
+      size = clamp(Math.round(pct))
     }
 
     function onUp() {
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseup', onUp);
+      window.removeEventListener('mousemove', onMove)
+      window.removeEventListener('mouseup', onUp)
     }
 
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
+    window.addEventListener('mousemove', onMove)
+    window.addEventListener('mouseup', onUp)
   }
 
   function onKeyDown(e: KeyboardEvent) {
-    const step = e.shiftKey ? 10 : 1;
+    const step = e.shiftKey ? 10 : 1
     if (orientation === 'vertical') {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); size = clamp(size - step); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); size = clamp(size + step); }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        size = clamp(size - step)
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        size = clamp(size + step)
+      }
     } else {
-      if (e.key === 'ArrowUp') { e.preventDefault(); size = clamp(size - step); }
-      if (e.key === 'ArrowDown') { e.preventDefault(); size = clamp(size + step); }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault()
+        size = clamp(size - step)
+      }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault()
+        size = clamp(size + step)
+      }
     }
-    if (e.key === 'Home') { e.preventDefault(); size = min; }
-    if (e.key === 'End') { e.preventDefault(); size = max; }
+    if (e.key === 'Home') {
+      e.preventDefault()
+      size = min
+    }
+    if (e.key === 'End') {
+      e.preventDefault()
+      size = max
+    }
   }
 
   let firstStyle = $derived(
     orientation === 'vertical'
       ? `flex: 0 0 ${size}%; min-width: 0;`
       : `flex: 0 0 ${size}%; min-height: 0;`,
-  );
+  )
 </script>
 
 <div

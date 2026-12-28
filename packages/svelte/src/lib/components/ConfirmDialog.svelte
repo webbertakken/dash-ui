@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { onDestroy } from 'svelte';
-  import Button from './Button.svelte';
+  import { onDestroy } from 'svelte'
+  import Button from './Button.svelte'
 
   interface Props {
-    open?: boolean;
-    title?: string;
-    description?: string | undefined;
-    confirmLabel?: string;
-    cancelLabel?: string;
-    variant?: 'danger' | 'warning' | 'info';
-    onConfirm?: () => void;
-    onCancel?: () => void;
+    open?: boolean
+    title?: string
+    description?: string | undefined
+    confirmLabel?: string
+    cancelLabel?: string
+    variant?: 'danger' | 'warning' | 'info'
+    onConfirm?: () => void
+    onCancel?: () => void
   }
 
   let {
@@ -22,10 +22,10 @@
     variant = 'info',
     onConfirm = () => {},
     onCancel = () => {},
-  }: Props = $props();
+  }: Props = $props()
 
   const FOCUSABLE =
-    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
 
   // Map confirm-variant to the migrated `Button` variants. `warning` doesn't
   // exist on `Button`, so we mark it as primary + override colours inline.
@@ -33,69 +33,71 @@
     danger: 'danger',
     warning: 'primary',
     info: 'primary',
-  };
+  }
   const CONFIRM_EXTRA: Record<NonNullable<Props['variant']>, string> = {
     danger: '!bg-status-danger !text-white hover:!bg-[#ff5e5e] !border-status-danger',
     warning: '!bg-status-warning !text-neutral-00 hover:!bg-[#ffba42] !border-status-warning',
     info: '',
-  };
+  }
 
-  let dialogEl = $state<HTMLDivElement | undefined>(undefined);
-  let prev: HTMLElement | null = null;
-  let prevOverflow = '';
+  let dialogEl = $state<HTMLDivElement | undefined>(undefined)
+  let prev: HTMLElement | null = null
+  let prevOverflow = ''
 
   function onKey(e: KeyboardEvent) {
     if (e.key === 'Escape') {
-      onCancel();
-      return;
+      onCancel()
+      return
     }
-    if (e.key !== 'Tab' || !dialogEl) return;
-    const els = Array.from(dialogEl.querySelectorAll<HTMLElement>(FOCUSABLE));
+    if (e.key !== 'Tab' || !dialogEl) return
+    const els = Array.from(dialogEl.querySelectorAll<HTMLElement>(FOCUSABLE))
     if (!els.length) {
-      e.preventDefault();
-      return;
+      e.preventDefault()
+      return
     }
-    const first = els[0]!;
-    const last = els[els.length - 1]!;
-    const active = document.activeElement;
+    const first = els[0]!
+    const last = els[els.length - 1]!
+    const active = document.activeElement
     if (e.shiftKey && active === first) {
-      e.preventDefault();
-      last.focus();
+      e.preventDefault()
+      last.focus()
     } else if (!e.shiftKey && active === last) {
-      e.preventDefault();
-      first.focus();
+      e.preventDefault()
+      first.focus()
     }
   }
 
   $effect(() => {
     if (open) {
-      prev = document.activeElement as HTMLElement | null;
-      prevOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', onKey);
+      prev = document.activeElement as HTMLElement | null
+      prevOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      window.addEventListener('keydown', onKey)
       if (dialogEl) {
-        const firstFocusable = dialogEl.querySelector<HTMLElement>(FOCUSABLE);
-        (firstFocusable ?? dialogEl).focus();
+        const firstFocusable = dialogEl.querySelector<HTMLElement>(FOCUSABLE)
+        ;(firstFocusable ?? dialogEl).focus()
       }
       return () => {
-        window.removeEventListener('keydown', onKey);
-        document.body.style.overflow = prevOverflow;
-        prev?.focus?.();
-      };
+        window.removeEventListener('keydown', onKey)
+        document.body.style.overflow = prevOverflow
+        prev?.focus?.()
+      }
     }
-  });
+  })
 
   onDestroy(() => {
-    window.removeEventListener('keydown', onKey);
-    document.body.style.overflow = prevOverflow;
-  });
+    window.removeEventListener('keydown', onKey)
+    document.body.style.overflow = prevOverflow
+  })
 </script>
 
 <div
-  class="fixed inset-0 z-[60] items-center justify-center bg-black/55 backdrop-blur-lg {open ? 'flex' : 'hidden'}"
+  class="fixed inset-0 z-[60] items-center justify-center bg-black/55 backdrop-blur-lg {open
+    ? 'flex'
+    : 'hidden'}"
   role="presentation"
   onclick={(e) => {
-    if (e.target === e.currentTarget) onCancel();
+    if (e.target === e.currentTarget) onCancel()
   }}
 >
   <div
@@ -115,7 +117,9 @@
     {/if}
     <div class="flex justify-end gap-2 border-t border-border-1 bg-bg-0 px-5 py-3.5">
       <Button variant="ghost" onclick={onCancel}>{cancelLabel}</Button>
-      <Button variant={CONFIRM_VARIANT[variant]} class={CONFIRM_EXTRA[variant]} onclick={onConfirm}>{confirmLabel}</Button>
+      <Button variant={CONFIRM_VARIANT[variant]} class={CONFIRM_EXTRA[variant]} onclick={onConfirm}>
+        {confirmLabel}
+      </Button>
     </div>
   </div>
 </div>

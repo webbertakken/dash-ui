@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount } from 'svelte'
 
   interface Props {
-    maxHeight?: number;
-    showLabel?: string;
-    hideLabel?: string;
-    class?: string;
-    children?: import('svelte').Snippet;
+    maxHeight?: number
+    showLabel?: string
+    hideLabel?: string
+    class?: string
+    children?: import('svelte').Snippet
   }
 
   let {
@@ -15,15 +15,15 @@
     hideLabel = 'Show less',
     class: klass = '',
     children,
-  }: Props = $props();
+  }: Props = $props()
 
-  let expanded = $state(false);
-  let clipped = $state(false);
-  let bodyEl = $state<HTMLDivElement | undefined>(undefined);
+  let expanded = $state(false)
+  let clipped = $state(false)
+  let bodyEl = $state<HTMLDivElement | undefined>(undefined)
 
   onMount(() => {
-    if (bodyEl) clipped = bodyEl.scrollHeight > maxHeight;
-  });
+    if (bodyEl) clipped = bodyEl.scrollHeight > maxHeight
+  })
 </script>
 
 <div class="flex flex-col {klass}">

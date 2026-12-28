@@ -19,14 +19,14 @@
     type NodeEventWithPointer,
   } from '@xyflow/svelte'
   import '@xyflow/svelte/dist/style.css'
-  import type { CheckResult, Component, ComponentId, Group, GroupId, Status } from '../types.ts'
+  import { groupCounts, groupedComponents, rollupStatus } from '../helpers.ts'
   import {
     buildGroupedTopology,
     type CardExtras,
     type GroupFieldsetNodeShape,
     type TopologyNode,
   } from '../topology-layout.ts'
-  import { groupCounts, groupedComponents, rollupStatus } from '../helpers.ts'
+  import type { CheckResult, Component, ComponentId, Group, GroupId, Status } from '../types.ts'
   import GroupFieldset from './GroupFieldset.svelte'
   import TopologyCard from './TopologyCard.svelte'
 

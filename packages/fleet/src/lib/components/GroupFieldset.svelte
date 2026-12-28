@@ -51,9 +51,7 @@
       <img src={data.logo} alt="" class="h-5 w-5 rounded-sm object-contain" aria-hidden="true" />
     {/if}
     <span class="text-12 font-semibold uppercase tracking-[0.08em] text-text-2">{data.label}</span>
-    <span class="text-11 tabular-nums text-text-4">
-      {data.reachable}/{data.total}
-    </span>
+    <span class="text-11 tabular-nums text-text-4">{data.reachable}/{data.total}</span>
     <Pill variant={variantForRollup}>{data.rollup}</Pill>
   </legend>
 </fieldset>

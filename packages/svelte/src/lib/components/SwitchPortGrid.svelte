@@ -1,37 +1,32 @@
 <script module lang="ts">
-  export type SwitchPortStatus = 'up' | 'poe' | 'down';
+  export type SwitchPortStatus = 'up' | 'poe' | 'down'
   export interface SwitchPort {
-    status: SwitchPortStatus;
-    speed?: string;
-    label?: string;
+    status: SwitchPortStatus
+    speed?: string
+    label?: string
   }
   const STATUS_LABEL: Record<SwitchPortStatus, string> = {
     up: 'Connected',
     poe: 'PoE Active',
     down: 'Down',
-  };
+  }
 </script>
 
 <script lang="ts">
   interface Props {
-    ports?: SwitchPort[];
-    columns?: number;
-    ariaLabel?: string;
-    onportclick?: (payload: number) => void;
+    ports?: SwitchPort[]
+    columns?: number
+    ariaLabel?: string
+    onportclick?: (payload: number) => void
   }
 
-  let {
-    ports = [],
-    columns = 12,
-    ariaLabel = 'Switch port panel',
-    onportclick,
-  }: Props = $props();
+  let { ports = [], columns = 12, ariaLabel = 'Switch port panel', onportclick }: Props = $props()
 
   const STATUS_BTN: Record<SwitchPortStatus, string> = {
     up: 'border-status-success/40 bg-status-success/[0.08] text-status-success hover:bg-status-success/15',
     poe: 'border-status-warning/40 bg-status-warning/[0.10] text-status-warning hover:bg-status-warning/20',
     down: 'border-border-1 bg-divider text-text-4 hover:bg-row-hover',
-  };
+  }
 </script>
 
 <ul
@@ -48,7 +43,9 @@
         type="button"
         data-status={port.status}
         aria-label={desc}
-        class="flex aspect-square w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded border p-1 text-11 font-medium transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-05 {STATUS_BTN[port.status]}"
+        class="flex aspect-square w-full cursor-pointer flex-col items-center justify-center gap-0.5 rounded border p-1 text-11 font-medium transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-05 {STATUS_BTN[
+          port.status
+        ]}"
         onclick={() => onportclick?.(i)}
       >
         <span class="font-bold leading-none">{n}</span>

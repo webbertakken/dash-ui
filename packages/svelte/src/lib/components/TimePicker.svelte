@@ -1,14 +1,14 @@
 <script module lang="ts">
-  let counter = 0;
+  let counter = 0
 </script>
 
 <script lang="ts">
   interface Props {
-    label?: string | undefined;
-    value?: string;
-    disabled?: boolean;
-    class?: string;
-    onchange?: (payload: string) => void;
+    label?: string | undefined
+    value?: string
+    disabled?: boolean
+    class?: string
+    onchange?: (payload: string) => void
   }
 
   let {
@@ -17,63 +17,63 @@
     disabled = false,
     class: className = '',
     onchange,
-  }: Props = $props();
-  const uid = `dash-ui-tp-${++counter}`;
+  }: Props = $props()
+  const uid = `dash-ui-tp-${++counter}`
 
   function pad(n: number): string {
-    return String(n).padStart(2, '0');
+    return String(n).padStart(2, '0')
   }
 
   function parseTime(t: string): [number, number] {
-    const [h = '0', m = '0'] = t.split(':');
+    const [h = '0', m = '0'] = t.split(':')
     return [
       Math.min(23, Math.max(0, parseInt(h, 10) || 0)),
       Math.min(59, Math.max(0, parseInt(m, 10) || 0)),
-    ];
+    ]
   }
 
-  let [hours, minutes] = $derived(parseTime(value));
+  let [hours, minutes] = $derived(parseTime(value))
 
-  let inputs: [HTMLInputElement | null, HTMLInputElement | null] = $state([null, null]);
+  let inputs: [HTMLInputElement | null, HTMLInputElement | null] = $state([null, null])
 
   function commit(h: number, m: number) {
-    value = `${pad(h)}:${pad(m)}`;
-    onchange?.(value);
+    value = `${pad(h)}:${pad(m)}`
+    onchange?.(value)
   }
 
   function handleKey(field: 0 | 1, e: KeyboardEvent) {
-    const val = field === 0 ? hours : minutes;
-    const max = field === 0 ? 23 : 59;
+    const val = field === 0 ? hours : minutes
+    const max = field === 0 ? 23 : 59
     if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      const next = val >= max ? 0 : val + 1;
-      field === 0 ? commit(next, minutes) : commit(hours, next);
+      e.preventDefault()
+      const next = val >= max ? 0 : val + 1
+      field === 0 ? commit(next, minutes) : commit(hours, next)
     } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      const next = val <= 0 ? max : val - 1;
-      field === 0 ? commit(next, minutes) : commit(hours, next);
+      e.preventDefault()
+      const next = val <= 0 ? max : val - 1
+      field === 0 ? commit(next, minutes) : commit(hours, next)
     } else if ((e.key === ':' || e.key === 'ArrowRight') && field === 0) {
-      e.preventDefault();
-      inputs[1]?.focus();
+      e.preventDefault()
+      inputs[1]?.focus()
     } else if (e.key === 'ArrowLeft' && field === 1) {
-      e.preventDefault();
-      inputs[0]?.focus();
+      e.preventDefault()
+      inputs[0]?.focus()
     }
   }
 
   function handleInput(field: 0 | 1, e: Event) {
-    const raw = (e.target as HTMLInputElement).value;
-    if (!/^\d{0,2}$/.test(raw)) return;
-    const n = parseInt(raw, 10);
-    if (isNaN(n)) return;
-    const max = field === 0 ? 23 : 59;
-    const clamped = Math.min(max, n);
-    field === 0 ? commit(clamped, minutes) : commit(hours, clamped);
-    if (raw.length === 2 && field === 0) setTimeout(() => inputs[1]?.focus(), 0);
+    const raw = (e.target as HTMLInputElement).value
+    if (!/^\d{0,2}$/.test(raw)) return
+    const n = parseInt(raw, 10)
+    if (isNaN(n)) return
+    const max = field === 0 ? 23 : 59
+    const clamped = Math.min(max, n)
+    field === 0 ? commit(clamped, minutes) : commit(hours, clamped)
+    if (raw.length === 2 && field === 0) setTimeout(() => inputs[1]?.focus(), 0)
   }
 
   const FIELD_CLS =
-    'w-9 border-0 bg-transparent p-0 text-center font-mono text-13 text-text-1 outline-none';
+    'w-9 border-0 bg-transparent p-0 text-center font-mono text-13 text-text-1 outline-none'
 </script>
 
 <div class={className}>

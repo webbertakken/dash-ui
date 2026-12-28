@@ -1,27 +1,29 @@
 <script module lang="ts">
   export interface RankedItem {
-    label: string;
-    value: number;
-    sublabel?: string;
-    color?: string;
+    label: string
+    value: number
+    sublabel?: string
+    color?: string
   }
 </script>
 
 <script lang="ts">
   interface Props {
-    items: RankedItem[];
-    unit?: string | undefined;
-    max?: number | undefined;
-    ariaLabel?: string;
+    items: RankedItem[]
+    unit?: string | undefined
+    max?: number | undefined
+    ariaLabel?: string
   }
 
-  let { items, unit = undefined, max = undefined, ariaLabel = 'Ranked list' }: Props = $props();
+  let { items, unit = undefined, max = undefined, ariaLabel = 'Ranked list' }: Props = $props()
 
-  let resolvedMax = $derived(max ?? Math.max(...items.map((i) => i.value), 1));
+  let resolvedMax = $derived(max ?? Math.max(...items.map((i) => i.value), 1))
 </script>
 
 <table class="w-full border-collapse text-13" aria-label={ariaLabel}>
-  <caption class="sr-only">{ariaLabel}</caption>
+  <caption class="sr-only">
+    {ariaLabel}
+  </caption>
   <thead class="sr-only">
     <tr>
       <th scope="col">#</th>
@@ -42,12 +44,16 @@
           <div class="h-1.5 w-full overflow-hidden rounded-sm bg-row-active">
             <div
               class="h-full rounded-sm"
-              style="width:{((item.value / resolvedMax) * 100).toFixed(1)}%;background:{item.color ?? '#006FFF'}"
+              style="width:{((item.value / resolvedMax) * 100).toFixed(
+                1,
+              )}%;background:{item.color ?? '#006FFF'}"
             ></div>
           </div>
         </td>
         <td class="py-1.5 text-right font-medium text-text-1 tabular-nums">
-          {item.value.toLocaleString()}{#if unit}<span class="ml-1 text-11 text-text-4"> {unit}</span>{/if}
+          {item.value.toLocaleString()}{#if unit}
+            <span class="ml-1 text-11 text-text-4">{unit}</span>
+          {/if}
         </td>
       </tr>
     {/each}

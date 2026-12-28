@@ -1,25 +1,20 @@
 <script module lang="ts">
-  let counter = 0;
+  let counter = 0
 </script>
 
 <script lang="ts">
-  import Toggle from './Toggle.svelte';
+  import Toggle from './Toggle.svelte'
 
   interface Props {
-    title: string;
-    description: string;
-    on?: boolean;
-    ontoggle?: (value: boolean) => void;
+    title: string
+    description: string
+    on?: boolean
+    ontoggle?: (value: boolean) => void
   }
 
-  let {
-    title,
-    description,
-    on = $bindable(false),
-    ontoggle,
-  }: Props = $props();
+  let { title, description, on = $bindable(false), ontoggle }: Props = $props()
 
-  const descId = `dash-ui-rowtoggle-${++counter}`;
+  const descId = `dash-ui-rowtoggle-${++counter}`
 </script>
 
 <div class="flex items-center gap-3.5 border-b border-border-1 py-2.5">

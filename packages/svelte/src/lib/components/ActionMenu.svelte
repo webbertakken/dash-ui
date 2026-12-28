@@ -1,70 +1,82 @@
 <script module lang="ts">
-  let counter = 0;
+  let counter = 0
   export interface ActionMenuItem {
-    id: string;
-    label: string;
-    danger?: boolean;
-    disabled?: boolean;
+    id: string
+    label: string
+    danger?: boolean
+    disabled?: boolean
   }
 </script>
 
 <script lang="ts">
-  import { onMount, onDestroy } from 'svelte';
+  import { onMount, onDestroy } from 'svelte'
 
   interface Props {
-    items?: ActionMenuItem[];
-    label?: string;
-    onaction?: (payload: string) => void;
+    items?: ActionMenuItem[]
+    label?: string
+    onaction?: (payload: string) => void
   }
 
-  let { items = [], label = 'Actions', onaction }: Props = $props();
-  const uid = `dash-ui-am-${++counter}`;
-  const menuId = `${uid}-menu`;
+  let { items = [], label = 'Actions', onaction }: Props = $props()
+  const uid = `dash-ui-am-${++counter}`
+  const menuId = `${uid}-menu`
 
-  let open = $state(false);
-  let activeIdx = $state(0);
-  let triggerEl = $state<HTMLButtonElement | undefined>(undefined);
-  let wrapperEl = $state<HTMLDivElement | undefined>(undefined);
+  let open = $state(false)
+  let activeIdx = $state(0)
+  let triggerEl = $state<HTMLButtonElement | undefined>(undefined)
+  let wrapperEl = $state<HTMLDivElement | undefined>(undefined)
 
   function toggle() {
-    if (!open) activeIdx = 0;
-    open = !open;
+    if (!open) activeIdx = 0
+    open = !open
   }
 
   function activate(id: string) {
-    onaction?.(id);
-    open = false;
-    triggerEl?.focus();
+    onaction?.(id)
+    open = false
+    triggerEl?.focus()
   }
 
   function onKeyDown(e: KeyboardEvent) {
     if (!open) {
       if (['ArrowDown', 'Enter', ' '].includes(e.key)) {
-        e.preventDefault();
-        activeIdx = 0;
-        open = true;
+        e.preventDefault()
+        activeIdx = 0
+        open = true
       }
-      return;
+      return
     }
-    if (e.key === 'Escape') { e.preventDefault(); open = false; triggerEl?.focus(); }
-    else if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(activeIdx + 1, items.length - 1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(activeIdx - 1, 0); }
-    else if (e.key === 'Home') { e.preventDefault(); activeIdx = 0; }
-    else if (e.key === 'End') { e.preventDefault(); activeIdx = items.length - 1; }
-    else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      const item = items[activeIdx];
-      if (item && !item.disabled) activate(item.id);
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      open = false
+      triggerEl?.focus()
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      activeIdx = Math.min(activeIdx + 1, items.length - 1)
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      activeIdx = Math.max(activeIdx - 1, 0)
+    } else if (e.key === 'Home') {
+      e.preventDefault()
+      activeIdx = 0
+    } else if (e.key === 'End') {
+      e.preventDefault()
+      activeIdx = items.length - 1
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      const item = items[activeIdx]
+      if (item && !item.disabled) activate(item.id)
+    } else if (e.key === 'Tab') {
+      open = false
     }
-    else if (e.key === 'Tab') { open = false; }
   }
 
   function handleOutside(e: MouseEvent) {
-    if (open && !wrapperEl?.contains(e.target as Node)) open = false;
+    if (open && !wrapperEl?.contains(e.target as Node)) open = false
   }
 
-  onMount(() => document.addEventListener('mousedown', handleOutside));
-  onDestroy(() => document.removeEventListener('mousedown', handleOutside));
+  onMount(() => document.addEventListener('mousedown', handleOutside))
+  onDestroy(() => document.removeEventListener('mousedown', handleOutside))
 </script>
 
 <div class="group/am relative inline-block" bind:this={wrapperEl}>
@@ -79,7 +91,14 @@
     onclick={toggle}
     onkeydown={onKeyDown}
   >
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false" fill="currentColor">
+    <svg
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      aria-hidden="true"
+      focusable="false"
+      fill="currentColor"
+    >
       <circle cx="7" cy="2.5" r="1.2" />
       <circle cx="7" cy="7" r="1.2" />
       <circle cx="7" cy="11.5" r="1.2" />
@@ -100,9 +119,18 @@
           data-active={idx === activeIdx ? 'true' : undefined}
           data-danger={item.danger ? 'true' : undefined}
           class="flex cursor-pointer items-center whitespace-nowrap rounded-[5px] px-2.5 py-1.5 text-13 text-text-2 outline-none hover:bg-row-active hover:text-text-1 data-[active=true]:bg-row-active data-[active=true]:text-text-1 data-[danger=true]:text-status-danger data-[danger=true]:hover:bg-status-danger/10 aria-disabled:cursor-not-allowed aria-disabled:opacity-40"
-          onmouseenter={() => { activeIdx = idx; }}
-          onmousedown={(e) => { e.preventDefault(); (() => { if (!item.disabled) activate(item.id); })(); }}
-        >{item.label}</li>
+          onmouseenter={() => {
+            activeIdx = idx
+          }}
+          onmousedown={(e) => {
+            e.preventDefault()
+            ;(() => {
+              if (!item.disabled) activate(item.id)
+            })()
+          }}
+        >
+          {item.label}
+        </li>
       {/each}
     </ul>
   {/if}

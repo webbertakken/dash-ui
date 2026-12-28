@@ -1,18 +1,13 @@
 <script lang="ts">
   interface Props {
-    span?: number | undefined;
-    class?: string;
-    style?: string;
-    children?: import('svelte').Snippet;
+    span?: number | undefined
+    class?: string
+    style?: string
+    children?: import('svelte').Snippet
   }
 
-  let {
-    span = undefined,
-    class: className = '',
-    style = '',
-    children,
-  }: Props = $props();
-  let spanStyle = $derived(span !== undefined ? `grid-column: span ${span};` : '');
+  let { span = undefined, class: className = '', style = '', children }: Props = $props()
+  let spanStyle = $derived(span !== undefined ? `grid-column: span ${span};` : '')
 </script>
 
 <!--

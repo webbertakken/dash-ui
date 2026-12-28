@@ -1,19 +1,19 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
-  import Card from './Card.svelte';
+  import type { Snippet } from 'svelte'
+  import Card from './Card.svelte'
 
   interface Props {
-    label: string;
-    value?: string;
-    unit?: string | undefined;
-    sub?: string | undefined;
-    delta?: string | undefined;
-    deltaDir?: 'up' | 'down' | 'neutral';
-    span?: number | undefined;
-    color?: string | undefined;
+    label: string
+    value?: string
+    unit?: string | undefined
+    sub?: string | undefined
+    delta?: string | undefined
+    deltaDir?: 'up' | 'down' | 'neutral'
+    span?: number | undefined
+    color?: string | undefined
     /** Snippet override for the value display. Renamed from the old `value`
      *  named slot to avoid colliding with the `value` prop in Svelte 5. */
-    valueSlot?: Snippet;
+    valueSlot?: Snippet
   }
 
   let {
@@ -26,15 +26,11 @@
     span = undefined,
     color = undefined,
     valueSlot,
-  }: Props = $props();
+  }: Props = $props()
 
   let deltaClass = $derived(
-    deltaDir === 'up'
-      ? 'text-status-success'
-      : deltaDir === 'down'
-        ? 'text-status-danger'
-        : '',
-  );
+    deltaDir === 'up' ? 'text-status-success' : deltaDir === 'down' ? 'text-status-danger' : '',
+  )
 </script>
 
 <Card {span}>
@@ -48,13 +44,15 @@
     class="text-[28px] font-semibold leading-[1.05] tracking-[-0.01em] tabular-nums text-text-1"
     style={color ? `color:${color};` : ''}
   >
-    {#if valueSlot}{@render valueSlot()}{:else}{value}{/if}{#if unit}<span
-        class="ml-1 text-13 font-normal text-text-4"
-      >{unit}</span>{/if}
+    {#if valueSlot}{@render valueSlot()}{:else}{value}{/if}{#if unit}
+      <span class="ml-1 text-13 font-normal text-text-4">{unit}</span>
+    {/if}
   </div>
   {#if sub || delta}
     <div class="text-[11px] tabular-nums text-text-4">
-      {#if sub}{sub}{/if}{#if sub && delta} \u00b7 {/if}{#if delta}<span class="sr-only">Trend: </span><span class={deltaClass}>{delta}</span>{/if}
+      {#if sub}{sub}{/if}{#if sub && delta}\u00b7{/if}{#if delta}
+        <span class="sr-only">Trend:</span><span class={deltaClass}>{delta}</span>
+      {/if}
     </div>
   {/if}
 </Card>

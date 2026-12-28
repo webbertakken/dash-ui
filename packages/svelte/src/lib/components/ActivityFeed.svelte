@@ -1,21 +1,21 @@
 <script module lang="ts">
-  export type ActivitySeverity = 'info' | 'success' | 'warn' | 'error' | 'neutral';
+  export type ActivitySeverity = 'info' | 'success' | 'warn' | 'error' | 'neutral'
   export interface ActivityItem {
-    id: string;
-    title: string;
-    description?: string;
-    time: string;
-    severity?: ActivitySeverity;
+    id: string
+    title: string
+    description?: string
+    time: string
+    severity?: ActivitySeverity
   }
 </script>
 
 <script lang="ts">
   interface Props {
-    items?: ActivityItem[];
-    label?: string;
-    busy?: boolean;
-    maxHeight?: number;
-    autoScroll?: boolean;
+    items?: ActivityItem[]
+    label?: string
+    busy?: boolean
+    maxHeight?: number
+    autoScroll?: boolean
   }
 
   let {
@@ -24,14 +24,14 @@
     busy = false,
     maxHeight = 360,
     autoScroll = false,
-  }: Props = $props();
+  }: Props = $props()
 
-  let endEl = $state<HTMLDivElement | undefined>(undefined);
+  let endEl = $state<HTMLDivElement | undefined>(undefined)
 
   $effect(() => {
-    void items.length;
-    if (autoScroll && endEl) endEl.scrollIntoView({ block: 'nearest' });
-  });
+    void items.length
+    if (autoScroll && endEl) endEl.scrollIntoView({ block: 'nearest' })
+  })
 
   const SEVERITY_DOT: Record<ActivitySeverity, string> = {
     info: 'bg-brand-05',
@@ -39,7 +39,7 @@
     warn: 'bg-status-warning',
     error: 'bg-status-danger',
     neutral: 'bg-status-neutral',
-  };
+  }
 </script>
 
 <div
@@ -60,7 +60,10 @@
       tabindex={0}
       class="flex items-start gap-2 rounded-md px-2 py-1.5 text-13 hover:bg-divider focus-visible:bg-row-hover focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-05"
     >
-      <div class="mt-1.5 h-2 w-2 shrink-0 rounded-full {SEVERITY_DOT[sev]}" aria-hidden="true"></div>
+      <div
+        class="mt-1.5 h-2 w-2 shrink-0 rounded-full {SEVERITY_DOT[sev]}"
+        aria-hidden="true"
+      ></div>
       <div class="min-w-0 flex-1">
         <div class="flex items-baseline justify-between gap-2">
           <span id="af-title-{item.id}" class="truncate font-medium text-text-1">{item.title}</span>

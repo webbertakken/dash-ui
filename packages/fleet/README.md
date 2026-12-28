@@ -32,8 +32,8 @@ yarn add @w5-ui/fleet @w5-ui/tokens @xyflow/svelte svelte
 
 ```svelte
 <script lang="ts">
-  import { FleetBoard, DrillDown, createHttpFleetApi } from '@w5-ui/fleet'
   import type { Component, Group, ComponentId, CheckResult } from '@w5-ui/fleet'
+  import { FleetBoard, DrillDown, createHttpFleetApi } from '@w5-ui/fleet'
   import '@w5-ui/tokens/tokens.css'
 
   const api = createHttpFleetApi('/api') // GET/POST against your aggregator

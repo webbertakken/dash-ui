@@ -1,10 +1,10 @@
 <script lang="ts">
   interface Props {
-    weak?: boolean;
-    label?: string | undefined;
+    weak?: boolean
+    label?: string | undefined
   }
 
-  let { weak = false, label = undefined }: Props = $props();
+  let { weak = false, label = undefined }: Props = $props()
 </script>
 
 <span
