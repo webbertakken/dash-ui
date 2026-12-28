@@ -1,15 +1,15 @@
 <script lang="ts">
-  import CloseIcon from '../icons/CloseIcon.svelte';
-  import IconButton from './IconButton.svelte';
-  import Tooltip from './Tooltip.svelte';
+  import CloseIcon from '../icons/CloseIcon.svelte'
+  import IconButton from './IconButton.svelte'
+  import Tooltip from './Tooltip.svelte'
 
   interface Props {
-    variant?: 'success' | 'warn' | 'danger' | 'info';
-    onDismiss?: (() => void) | undefined;
-    children?: import('svelte').Snippet;
+    variant?: 'success' | 'warn' | 'danger' | 'info'
+    onDismiss?: (() => void) | undefined
+    children?: import('svelte').Snippet
   }
 
-  let { variant = 'info', onDismiss = undefined, children }: Props = $props();
+  let { variant = 'info', onDismiss = undefined, children }: Props = $props()
 
   // Variant strings statically composed so Tailwind's scanner picks them
   // up. Values match dashboard.css exactly: 10% bg tint + left-border in
@@ -19,7 +19,7 @@
     warn: 'bg-status-warning/10 border-l-status-warning text-status-warning',
     danger: 'bg-status-danger/10 border-l-status-danger text-status-danger',
     info: 'bg-status-info/10 border-l-brand-05 text-status-info',
-  };
+  }
 </script>
 
 <div

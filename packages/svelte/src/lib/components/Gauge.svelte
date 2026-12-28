@@ -1,10 +1,10 @@
 <script lang="ts">
   interface Props {
-    value?: number;
-    label?: string;
-    color?: string;
-    size?: number;
-    ariaLabel?: string | undefined;
+    value?: number
+    label?: string
+    color?: string
+    size?: number
+    ariaLabel?: string | undefined
   }
 
   let {
@@ -12,20 +12,20 @@
     label = '',
     color = '#006FFF',
     size = 120,
-    ariaLabel = undefined
-  }: Props = $props();
+    ariaLabel = undefined,
+  }: Props = $props()
 
-  const sw = 10;
-  let cx = $derived(size / 2);
-  let cy = $derived(size / 2);
-  let r = $derived(cx - sw / 2 - 2);
-  let svgH = $derived(Math.round(size * 0.7));
-  let pathLen = $derived(Math.PI * r);
-  let fillLen = $derived((Math.min(100, Math.max(0, value)) / 100) * pathLen);
-  let d = $derived(`M ${cx - r},${cy} A ${r},${r} 0 1 1 ${cx + r},${cy}`);
-  let valY = $derived(cy + Math.round(size * 0.06));
-  let lblY = $derived(valY + Math.round(size * 0.13) + 2);
-  let a11yLabel = $derived(ariaLabel ?? `${label} ${value}%`);
+  const sw = 10
+  let cx = $derived(size / 2)
+  let cy = $derived(size / 2)
+  let r = $derived(cx - sw / 2 - 2)
+  let svgH = $derived(Math.round(size * 0.7))
+  let pathLen = $derived(Math.PI * r)
+  let fillLen = $derived((Math.min(100, Math.max(0, value)) / 100) * pathLen)
+  let d = $derived(`M ${cx - r},${cy} A ${r},${r} 0 1 1 ${cx + r},${cy}`)
+  let valY = $derived(cy + Math.round(size * 0.06))
+  let lblY = $derived(valY + Math.round(size * 0.13) + 2)
+  let a11yLabel = $derived(ariaLabel ?? `${label} ${value}%`)
 </script>
 
 <div
@@ -37,7 +37,13 @@
   style="display:inline-flex;flex-direction:column;align-items:center;"
 >
   <svg width={size} height={svgH} aria-hidden="true" focusable="false">
-    <path {d} fill="none" stroke="rgba(255,255,255,0.08)" stroke-width={sw} stroke-linecap="round" />
+    <path
+      {d}
+      fill="none"
+      stroke="rgba(255,255,255,0.08)"
+      stroke-width={sw}
+      stroke-linecap="round"
+    />
     <path
       {d}
       fill="none"

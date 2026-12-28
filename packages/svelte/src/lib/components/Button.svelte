@@ -1,26 +1,26 @@
 <script lang="ts">
-  import type { Snippet } from 'svelte';
-  import Spinner from './Spinner.svelte';
+  import type { Snippet } from 'svelte'
+  import Spinner from './Spinner.svelte'
 
   interface Props {
-    variant?: 'primary' | 'ghost' | 'danger';
-    iconOnly?: boolean;
-    loading?: boolean;
-    type?: 'button' | 'submit' | 'reset';
-    disabled?: boolean;
-    class?: string;
-    style?: string;
-    'aria-label'?: string | undefined;
+    variant?: 'primary' | 'ghost' | 'danger'
+    iconOnly?: boolean
+    loading?: boolean
+    type?: 'button' | 'submit' | 'reset'
+    disabled?: boolean
+    class?: string
+    style?: string
+    'aria-label'?: string | undefined
     /** ARIA popup trigger: `'dialog'` for popover-style buttons that open
      * an inline calendar / picker; mirrors the React `<Button>` API and the
      * actual prop usage in DatePicker / DateRangePicker / TimeRange. */
-    'aria-haspopup'?: 'dialog' | 'menu' | 'listbox' | 'tree' | 'grid' | boolean | undefined;
+    'aria-haspopup'?: 'dialog' | 'menu' | 'listbox' | 'tree' | 'grid' | boolean | undefined
     /** Expanded state for popup triggers. */
-    'aria-expanded'?: boolean | undefined;
+    'aria-expanded'?: boolean | undefined
     /** ID of the controlled popup/dialog. */
-    'aria-controls'?: string | undefined;
-    onclick?: (event: MouseEvent) => void;
-    children?: Snippet;
+    'aria-controls'?: string | undefined
+    onclick?: (event: MouseEvent) => void
+    children?: Snippet
   }
 
   let {
@@ -37,7 +37,7 @@
     'aria-controls': ariaControls = undefined,
     onclick,
     children,
-  }: Props = $props();
+  }: Props = $props()
 
   // Pre-compose variant strings so Tailwind's static scanner picks them up.
   // Motif-aware:
@@ -45,11 +45,11 @@
   //   ghost:   transparent surface with motif-aware text/border + hover.
   //   danger:  semantic status-danger text + faded border.
   const VARIANT: Record<NonNullable<Props['variant']>, string> = {
-    primary: 'bg-primary-fill text-primary-fill-fg hover:bg-primary-fill-hover active:bg-primary-fill-press border-transparent',
-    ghost:
-      'bg-transparent text-text-2 border-border-2 hover:bg-row-hover hover:text-text-1',
+    primary:
+      'bg-primary-fill text-primary-fill-fg hover:bg-primary-fill-hover active:bg-primary-fill-press border-transparent',
+    ghost: 'bg-transparent text-text-2 border-border-2 hover:bg-row-hover hover:text-text-1',
     danger: 'bg-transparent text-status-danger border-status-danger/30',
-  };
+  }
 </script>
 
 <button

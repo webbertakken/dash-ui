@@ -52,7 +52,6 @@
 -->
 <script lang="ts">
   import { tick, type Snippet } from 'svelte'
-  import TreeBrowserNode, { type TreeBrowserRowContext } from './TreeBrowserNode.svelte'
   import {
     childIds,
     flattenVisible,
@@ -61,27 +60,28 @@
     type TreeBrowserItem,
     type TreeBrowserNodeType,
   } from './tree-browser-model'
+  import TreeBrowserNode, { type TreeBrowserRowContext } from './TreeBrowserNode.svelte'
 
   interface Props {
-    collections?: Record<string, TreeBrowserCollection>;
-    items?: Record<string, TreeBrowserItem>;
-    rootId?: string;
+    collections?: Record<string, TreeBrowserCollection>
+    items?: Record<string, TreeBrowserItem>
+    rootId?: string
     /** Uncontrolled initial expansion. Ignored when `expanded` is set. */
-    defaultExpanded?: string[];
+    defaultExpanded?: string[]
     /** Controlled expansion set. When provided, pair with `ontoggle`. */
-    expanded?: string[] | undefined;
-    ontoggle?: ((id: string) => void) | undefined;
-    selected?: string | undefined;
-    onselect?: ((id: string, type: TreeBrowserNodeType) => void) | undefined;
+    expanded?: string[] | undefined
+    ontoggle?: ((id: string) => void) | undefined
+    selected?: string | undefined
+    onselect?: ((id: string, type: TreeBrowserNodeType) => void) | undefined
     /** Reserved for future small/large sizes. Only medium is implemented. */
-    size?: 'medium';
-    variant?: 'folderTree' | 'indent';
-    label?: string | undefined;
+    size?: 'medium'
+    variant?: 'folderTree' | 'indent'
+    label?: string | undefined
     /** Per-row leading icon that overrides the built-in folder/file glyphs. */
-    itemIcon?: Snippet<[TreeBrowserRowContext]>;
+    itemIcon?: Snippet<[TreeBrowserRowContext]>
     /** Trailing badge (missing-file marker, count, etc.). */
-    badge?: Snippet<[TreeBrowserRowContext]>;
-    className?: string;
+    badge?: Snippet<[TreeBrowserRowContext]>
+    className?: string
   }
 
   let {
@@ -112,7 +112,9 @@
   let flat = $derived(flattenVisible(data, expandedSet))
 
   // svelte-ignore state_referenced_locally
-  let focusedId = $state(flattenVisible({ collections, items, rootId }, new Set(defaultExpanded))[0]?.id ?? '')
+  let focusedId = $state(
+    flattenVisible({ collections, items, rootId }, new Set(defaultExpanded))[0]?.id ?? '',
+  )
   let rootEl = $state<HTMLUListElement | undefined>(undefined)
 
   function setExpanded(id: string, next: boolean) {

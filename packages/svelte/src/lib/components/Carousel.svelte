@@ -1,19 +1,19 @@
 <script lang="ts">
   interface Props {
-    slides?: Array<{ id: string; title: string; description?: string; color?: string }>;
-    label: string;
-    class?: string;
+    slides?: Array<{ id: string; title: string; description?: string; color?: string }>
+    label: string
+    class?: string
   }
 
-  let { slides = [], label, class: klass = '' }: Props = $props();
+  let { slides = [], label, class: klass = '' }: Props = $props()
 
-  let index = $state(0);
+  let index = $state(0)
 
   function prev() {
-    index = (index - 1 + slides.length) % slides.length;
+    index = (index - 1 + slides.length) % slides.length
   }
   function next() {
-    index = (index + 1) % slides.length;
+    index = (index + 1) % slides.length
   }
 </script>
 
@@ -33,7 +33,11 @@
         aria-hidden={i !== index ? true : undefined}
       >
         {#if slide.color}
-          <div class="w-1 shrink-0 rounded" style="background:{slide.color}" aria-hidden="true"></div>
+          <div
+            class="w-1 shrink-0 rounded"
+            style="background:{slide.color}"
+            aria-hidden="true"
+          ></div>
         {/if}
         <div class="min-w-0 flex-1">
           <div class="text-15 font-semibold text-text-1">{slide.title}</div>
@@ -50,7 +54,9 @@
       aria-label="Previous slide"
       class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded border-0 bg-transparent text-text-4 hover:bg-row-hover hover:text-text-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-05"
       onclick={prev}
-    >&#8249;</button>
+    >
+      &#8249;
+    </button>
     <div role="tablist" aria-label="Choose slide to display" class="flex items-center gap-1.5">
       {#each slides as slide, i (slide.id)}
         <button
@@ -69,6 +75,8 @@
       aria-label="Next slide"
       class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded border-0 bg-transparent text-text-4 hover:bg-row-hover hover:text-text-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-05"
       onclick={next}
-    >&#8250;</button>
+    >
+      &#8250;
+    </button>
   </div>
 </section>

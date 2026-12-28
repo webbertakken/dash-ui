@@ -1,24 +1,24 @@
 <script module lang="ts">
-  let counter = 0;
-  export type PopoverWidth = 'sm' | 'md' | 'lg' | 'xl';
+  let counter = 0
+  export type PopoverWidth = 'sm' | 'md' | 'lg' | 'xl'
 </script>
 
 <script lang="ts">
-  import { onMount, onDestroy, tick } from 'svelte';
-  import Button from './Button.svelte';
-  import { portal } from '../actions/portal';
-  import { computePanelPosition } from './popover-position';
+  import { onMount, onDestroy, tick } from 'svelte'
+  import { portal } from '../actions/portal'
+  import Button from './Button.svelte'
+  import { computePanelPosition } from './popover-position'
 
   interface Props {
-    label: string;
-    variant?: 'ghost' | 'primary';
-    title?: string | undefined;
+    label: string
+    variant?: 'ghost' | 'primary'
+    title?: string | undefined
     /**
      * Names the dialog when it has no visible `title` (a title names it
      * instead). A dialog with neither has no accessible name.
      */
-    ariaLabel?: string | undefined;
-    placement?: 'bottom-start' | 'bottom-end' | 'bottom';
+    ariaLabel?: string | undefined
+    placement?: 'bottom-start' | 'bottom-end' | 'bottom'
     /**
      * Panel max-width. `sm` (320px) is the default and suits menus /
      * option lists. Wider sizes suit content-dense panels (e.g. a
@@ -26,7 +26,7 @@
      * The panel still shrinks to its content and is kept on-screen by
      * the viewport-clamp in `recomputePosition`.
      */
-    width?: PopoverWidth;
+    width?: PopoverWidth
     /**
      * Controlled open state. Default uncontrolled (`$bindable(false)`):
      * the trigger button toggles it and outside-clicks close it.
@@ -35,7 +35,7 @@
      * UI. When the trigger button is used, the bound variable updates
      * automatically.
      */
-    open?: boolean;
+    open?: boolean
     /**
      * Optional custom trigger snippet. When provided, renders inline
      * with the rest of the popover root and receives a `toggle` fn so
@@ -46,8 +46,8 @@
      * icons, etc.) where the upstream `<Button label>` chrome doesn't
      * fit the surrounding UI.
      */
-    trigger?: import('svelte').Snippet<[{ toggle: () => void; open: boolean }]>;
-    children?: import('svelte').Snippet;
+    trigger?: import('svelte').Snippet<[{ toggle: () => void; open: boolean }]>
+    children?: import('svelte').Snippet
   }
 
   let {
@@ -60,7 +60,7 @@
     width = 'sm',
     trigger,
     children,
-  }: Props = $props();
+  }: Props = $props()
 
   // Pre-composed width utilities so Tailwind's static scanner keeps
   // each class in the build (mirrors `Modal`'s `size` scale).
@@ -69,30 +69,30 @@
     md: 'max-w-[400px]',
     lg: 'max-w-[480px]',
     xl: 'max-w-[560px]',
-  };
+  }
 
-  const uid = `dash-ui-pop-${++counter}`;
-  const titleId = `${uid}-title`;
+  const uid = `dash-ui-pop-${++counter}`
+  const titleId = `${uid}-title`
 
   const FOCUSABLE =
-    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
 
-  let rootEl = $state<HTMLDivElement | undefined>(undefined);
-  let triggerEl = $state<HTMLElement | undefined>(undefined);
-  let panelEl = $state<HTMLDivElement | undefined>(undefined);
+  let rootEl = $state<HTMLDivElement | undefined>(undefined)
+  let triggerEl = $state<HTMLElement | undefined>(undefined)
+  let panelEl = $state<HTMLDivElement | undefined>(undefined)
   /** Top + left in viewport coordinates. Computed from the trigger's
    *  bounding rect every time the panel opens / window resizes /
    *  the user scrolls. The panel uses `position: fixed` so we never
    *  get clipped by an ancestor's `overflow: hidden`. */
-  let panelTop = $state(0);
-  let panelLeft = $state(0);
+  let panelTop = $state(0)
+  let panelLeft = $state(0)
 
   /** Recompute the panel's viewport coords. The panel itself must be
    *  rendered (size > 0) for accurate measurement; call after the
    *  open + tick + paint. */
   function recomputePosition() {
-    if (!triggerEl || !panelEl) return;
-    const tr = triggerEl.getBoundingClientRect();
+    if (!triggerEl || !panelEl) return
+    const tr = triggerEl.getBoundingClientRect()
     // Delegate the actual math to a pure helper so the auto-flip
     // rule (panel goes above the trigger when below would overflow
     // AND above has more room) is unit-testable without mounting
@@ -112,85 +112,99 @@
       placement,
       margin: 8,
       offset: 6,
-    });
-    panelTop = top;
-    panelLeft = left;
+    })
+    panelTop = top
+    panelLeft = left
   }
 
   async function toggle() {
     if (!open) {
-      open = true;
-      await tick();
-      recomputePosition();
-      const first = panelEl?.querySelector<HTMLElement>(FOCUSABLE);
-      (first ?? panelEl)?.focus();
+      open = true
+      await tick()
+      recomputePosition()
+      const first = panelEl?.querySelector<HTMLElement>(FOCUSABLE)
+      ;(first ?? panelEl)?.focus()
     } else {
-      open = false;
+      open = false
     }
   }
 
   function onKey(e: KeyboardEvent) {
-    if (!open) return;
+    if (!open) return
     if (e.key === 'Escape') {
-      e.preventDefault();
-      open = false;
-      triggerEl?.focus();
-      return;
+      e.preventDefault()
+      open = false
+      triggerEl?.focus()
+      return
     }
     if (e.key === 'Tab' && panelEl) {
-      const items = Array.from(panelEl.querySelectorAll<HTMLElement>(FOCUSABLE));
-      if (!items.length) { e.preventDefault(); return; }
-      const first = items[0]!;
-      const last = items[items.length - 1]!;
-      const active = document.activeElement;
-      if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+      const items = Array.from(panelEl.querySelectorAll<HTMLElement>(FOCUSABLE))
+      if (!items.length) {
+        e.preventDefault()
+        return
+      }
+      const first = items[0]!
+      const last = items[items.length - 1]!
+      const active = document.activeElement
+      if (e.shiftKey && active === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault()
+        first.focus()
+      }
     }
   }
 
   function onPointer(e: PointerEvent) {
-    if (!open) return;
+    if (!open) return
     // The panel is portalled out of rootEl, so check both. Use the composed
     // path: inside a shadow root (the @w5-ui/wc build) the document sees
     // `e.target` retargeted to the host element.
-    const path = e.composedPath();
-    if (rootEl && path.includes(rootEl)) return;
-    if (panelEl && path.includes(panelEl)) return;
-    open = false;
+    const path = e.composedPath()
+    if (rootEl && path.includes(rootEl)) return
+    if (panelEl && path.includes(panelEl)) return
+    open = false
   }
 
   function onResize() {
-    if (open) recomputePosition();
+    if (open) recomputePosition()
   }
 
   function onScroll() {
-    if (open) recomputePosition();
+    if (open) recomputePosition()
   }
 
   onMount(() => {
-    window.addEventListener('keydown', onKey);
-    window.addEventListener('resize', onResize);
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
     // Capture-phase scroll listener picks up scrolls in ANY ancestor
     // (the sidebar's own overflow, the page itself, etc.) so the
     // fixed-positioned panel tracks the trigger as it moves.
-    window.addEventListener('scroll', onScroll, true);
-    document.addEventListener('pointerdown', onPointer);
+    window.addEventListener('scroll', onScroll, true)
+    document.addEventListener('pointerdown', onPointer)
     triggerEl =
-      rootEl?.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]') ?? undefined;
-  });
+      rootEl?.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]') ?? undefined
+  })
   onDestroy(() => {
-    window.removeEventListener('keydown', onKey);
-    window.removeEventListener('resize', onResize);
-    window.removeEventListener('scroll', onScroll, true);
-    document.removeEventListener('pointerdown', onPointer);
-  });
+    window.removeEventListener('keydown', onKey)
+    window.removeEventListener('resize', onResize)
+    window.removeEventListener('scroll', onScroll, true)
+    document.removeEventListener('pointerdown', onPointer)
+  })
 </script>
 
 <div class="relative inline-flex items-center" bind:this={rootEl}>
   {#if trigger}
     {@render trigger({ toggle, open })}
   {:else}
-    <Button {variant} aria-label={label} aria-haspopup="dialog" aria-expanded={open} onclick={toggle}>
+    <Button
+      {variant}
+      aria-label={label}
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      onclick={toggle}
+    >
       {label}
     </Button>
   {/if}
@@ -212,7 +226,10 @@
       tabindex={-1}
     >
       {#if title}
-        <div id={titleId} class="border-b border-border-1 px-3.5 pb-2 pt-2.5 text-11 font-semibold uppercase tracking-[0.06em] text-text-4">
+        <div
+          id={titleId}
+          class="border-b border-border-1 px-3.5 pb-2 pt-2.5 text-11 font-semibold uppercase tracking-[0.06em] text-text-4"
+        >
           {title}
         </div>
       {/if}

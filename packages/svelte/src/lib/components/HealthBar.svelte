@@ -1,18 +1,13 @@
 <script lang="ts">
   interface Props {
-    value: number;
-    fillStyle?: string;
-    label?: string | undefined;
-    valueText?: string | undefined;
+    value: number
+    fillStyle?: string
+    label?: string | undefined
+    valueText?: string | undefined
   }
 
-  let {
-    value,
-    fillStyle = '',
-    label = undefined,
-    valueText = undefined,
-  }: Props = $props();
-  let clamped = $derived(Math.max(0, Math.min(100, value)));
+  let { value, fillStyle = '', label = undefined, valueText = undefined }: Props = $props()
+  let clamped = $derived(Math.max(0, Math.min(100, value)))
 </script>
 
 <div

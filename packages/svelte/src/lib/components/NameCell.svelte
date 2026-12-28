@@ -1,21 +1,21 @@
 <script lang="ts">
   interface Props {
-    class?: string;
+    class?: string
     /**
      * Extra class for the inner .nc-thumb (e.g. "cam" for the camera
      * gradient variant). Ignored when the thumb snippet is not supplied.
      */
-    thumbClass?: string;
+    thumbClass?: string
     /**
      * Square 28px avatar / initial that sits to the left of the name. Pass
      * a snippet rendering a letter, emoji, or small SVG. Omit if the row
      * has no leading affordance.
      */
-    thumb?: import('svelte').Snippet;
-    children?: import('svelte').Snippet;
+    thumb?: import('svelte').Snippet
+    children?: import('svelte').Snippet
   }
 
-  let { class: className = '', thumbClass = '', thumb, children }: Props = $props();
+  let { class: className = '', thumbClass = '', thumb, children }: Props = $props()
 </script>
 
 <!--

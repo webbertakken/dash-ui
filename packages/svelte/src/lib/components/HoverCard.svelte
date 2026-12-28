@@ -1,5 +1,5 @@
 <script module lang="ts">
-  let counter = 0;
+  let counter = 0
 </script>
 
 <!--
@@ -9,24 +9,24 @@
   interactive surfaces in a Popover.
 -->
 <script lang="ts">
-  import { onDestroy } from 'svelte';
-  import { createOverlayTrigger, overlay } from '@w5-ui/tokens';
-  import { listenForEscape, overlayHandlers } from './overlay-trigger.ts';
+  import { createOverlayTrigger, overlay } from '@w5-ui/tokens'
+  import { onDestroy } from 'svelte'
+  import { listenForEscape, overlayHandlers } from './overlay-trigger.ts'
 
   interface Props {
     /** Bold title line. */
-    heading?: string | undefined;
+    heading?: string | undefined
     /** Supporting text under the heading. */
-    description?: string | undefined;
-    placement?: 'top' | 'bottom' | 'left' | 'right';
+    description?: string | undefined
+    placement?: 'top' | 'bottom' | 'left' | 'right'
     /** Hover delay in ms; defaults to `overlay.hoverCardOpenDelayMs` (instant). */
-    delay?: number | undefined;
-    class?: string;
+    delay?: number | undefined
+    class?: string
     /** The trigger. `children` is the same slot, for Web Components and plain markup. */
-    trigger?: import('svelte').Snippet;
-    children?: import('svelte').Snippet;
+    trigger?: import('svelte').Snippet
+    children?: import('svelte').Snippet
     /** Rich content (preview, key/value rows), rendered after heading and description. */
-    content?: import('svelte').Snippet;
+    content?: import('svelte').Snippet
   }
 
   let {
@@ -38,34 +38,34 @@
     trigger: triggerSnippet,
     children,
     content,
-  }: Props = $props();
+  }: Props = $props()
 
-  const id = `dash-ui-hovercard-${++counter}`;
-  let open = $state(false);
+  const id = `dash-ui-hovercard-${++counter}`
+  let open = $state(false)
 
   const trigger = createOverlayTrigger({
     openDelayMs: overlay.hoverCardOpenDelayMs,
     closeOnPress: false,
     longPressMs: null,
     onOpenChange: (next) => (open = next),
-  });
-  const handlers = overlayHandlers(trigger);
+  })
+  const handlers = overlayHandlers(trigger)
 
   $effect(() => {
-    trigger.setOpenDelay(delay ?? overlay.hoverCardOpenDelayMs);
-  });
+    trigger.setOpenDelay(delay ?? overlay.hoverCardOpenDelayMs)
+  })
   $effect(() => {
-    if (!open) return;
-    return listenForEscape(trigger);
-  });
-  onDestroy(() => trigger.destroy());
+    if (!open) return
+    return listenForEscape(trigger)
+  })
+  onDestroy(() => trigger.destroy())
 
   const PLACEMENT: Record<NonNullable<Props['placement']>, string> = {
     top: 'bottom-[calc(100%+6px)] left-0',
     bottom: 'top-[calc(100%+6px)] left-0',
     left: 'right-[calc(100%+6px)] top-0',
     right: 'left-[calc(100%+6px)] top-0',
-  };
+  }
 </script>
 
 <div
@@ -86,10 +86,14 @@
       {PLACEMENT[placement]}"
   >
     {#if heading}
-      <p data-hovercard-title class="m-0 mb-2 text-13 font-semibold leading-[1.3] text-text-1">{heading}</p>
+      <p data-hovercard-title class="m-0 mb-2 text-13 font-semibold leading-[1.3] text-text-1">
+        {heading}
+      </p>
     {/if}
     {#if description}
-      <p data-hovercard-description class="m-0 leading-[1.4] text-text-2 [&:not(:last-child)]:mb-2">{description}</p>
+      <p data-hovercard-description class="m-0 leading-[1.4] text-text-2 [&:not(:last-child)]:mb-2">
+        {description}
+      </p>
     {/if}
     {@render content?.()}
   </div>

@@ -1,24 +1,24 @@
 <script module lang="ts">
-  export type StatusRingStatus = 'ok' | 'warn' | 'danger' | 'neutral';
+  export type StatusRingStatus = 'ok' | 'warn' | 'danger' | 'neutral'
 </script>
 
 <script lang="ts">
   interface Props {
-    class?: string;
-    style?: string;
+    class?: string
+    style?: string
     /** Health colour of the ring. Defaults to `'ok'` (success green). */
-    status?: StatusRingStatus;
+    status?: StatusRingStatus
   }
 
-  let { class: className = '', style = '', status = 'ok' }: Props = $props();
+  let { class: className = '', style = '', status = 'ok' }: Props = $props()
 
   const MODIFIER: Record<StatusRingStatus, string> = {
     ok: '',
     warn: 'status-ring--warn',
     danger: 'status-ring--danger',
     neutral: 'status-ring--neutral',
-  };
-  let modifier = $derived(MODIFIER[status]);
+  }
+  let modifier = $derived(MODIFIER[status])
 </script>
 
 <!--

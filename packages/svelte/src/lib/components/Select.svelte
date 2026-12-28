@@ -1,23 +1,23 @@
 <script module lang="ts">
-  let counter = 0;
+  let counter = 0
   export interface SelectOption {
-    value: string;
-    label: string;
+    value: string
+    label: string
   }
 </script>
 
 <script lang="ts">
-  import { onMount, onDestroy } from 'svelte';
+  import { onMount, onDestroy } from 'svelte'
 
   interface Props {
-    options?: SelectOption[];
-    value?: string | undefined;
-    label?: string | undefined;
-    placeholder?: string;
-    id?: string | undefined;
-    disabled?: boolean;
-    class?: string;
-    onchange?: (payload: string) => void;
+    options?: SelectOption[]
+    value?: string | undefined
+    label?: string | undefined
+    placeholder?: string
+    id?: string | undefined
+    disabled?: boolean
+    class?: string
+    onchange?: (payload: string) => void
   }
 
   let {
@@ -29,60 +29,76 @@
     disabled = false,
     class: className = '',
     onchange,
-  }: Props = $props();
+  }: Props = $props()
 
-  const uid = `dash-ui-sel-${++counter}`;
-  let triggerId = $derived(id ?? uid);
-  let listboxId = $derived(`${triggerId}-lb`);
-  let open = $state(false);
-  let activeIdx = $state(-1);
-  let triggerEl = $state<HTMLButtonElement | undefined>(undefined);
-  let wrapperEl = $state<HTMLDivElement | undefined>(undefined);
+  const uid = `dash-ui-sel-${++counter}`
+  let triggerId = $derived(id ?? uid)
+  let listboxId = $derived(`${triggerId}-lb`)
+  let open = $state(false)
+  let activeIdx = $state(-1)
+  let triggerEl = $state<HTMLButtonElement | undefined>(undefined)
+  let wrapperEl = $state<HTMLDivElement | undefined>(undefined)
 
-  let selected = $derived(options.find((o) => o.value === value));
-  let displayLabel = $derived(selected?.label ?? placeholder);
+  let selected = $derived(options.find((o) => o.value === value))
+  let displayLabel = $derived(selected?.label ?? placeholder)
 
   function toggle() {
-    if (disabled) return;
+    if (disabled) return
     if (!open) {
-      const idx = options.findIndex((o) => o.value === value);
-      activeIdx = idx >= 0 ? idx : 0;
+      const idx = options.findIndex((o) => o.value === value)
+      activeIdx = idx >= 0 ? idx : 0
     }
-    open = !open;
+    open = !open
   }
 
   function pick(val: string) {
-    onchange?.(val);
-    open = false;
-    triggerEl?.focus();
+    onchange?.(val)
+    open = false
+    triggerEl?.focus()
   }
 
   function onKeyDown(e: KeyboardEvent) {
-    if (disabled) return;
-    if (e.key === 'Escape') { open = false; triggerEl?.focus(); return; }
+    if (disabled) return
+    if (e.key === 'Escape') {
+      open = false
+      triggerEl?.focus()
+      return
+    }
     if (!open) {
       if (['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(e.key)) {
-        e.preventDefault();
-        const idx = options.findIndex((o) => o.value === value);
-        activeIdx = idx >= 0 ? idx : 0;
-        open = true;
+        e.preventDefault()
+        const idx = options.findIndex((o) => o.value === value)
+        activeIdx = idx >= 0 ? idx : 0
+        open = true
       }
-      return;
+      return
     }
-    if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(activeIdx + 1, options.length - 1); }
-    else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(activeIdx - 1, 0); }
-    else if (e.key === 'Home') { e.preventDefault(); activeIdx = 0; }
-    else if (e.key === 'End') { e.preventDefault(); activeIdx = options.length - 1; }
-    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (activeIdx >= 0) pick(options[activeIdx].value); }
-    else if (e.key === 'Tab') { open = false; }
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      activeIdx = Math.min(activeIdx + 1, options.length - 1)
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      activeIdx = Math.max(activeIdx - 1, 0)
+    } else if (e.key === 'Home') {
+      e.preventDefault()
+      activeIdx = 0
+    } else if (e.key === 'End') {
+      e.preventDefault()
+      activeIdx = options.length - 1
+    } else if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      if (activeIdx >= 0) pick(options[activeIdx].value)
+    } else if (e.key === 'Tab') {
+      open = false
+    }
   }
 
   function handleOutside(e: MouseEvent) {
-    if (open && !wrapperEl?.contains(e.target as Node)) open = false;
+    if (open && !wrapperEl?.contains(e.target as Node)) open = false
   }
 
-  onMount(() => document.addEventListener('mousedown', handleOutside));
-  onDestroy(() => document.removeEventListener('mousedown', handleOutside));
+  onMount(() => document.addEventListener('mousedown', handleOutside))
+  onDestroy(() => document.removeEventListener('mousedown', handleOutside))
 </script>
 
 <div class="relative inline-block {className}" bind:this={wrapperEl}>
@@ -106,9 +122,18 @@
       viewBox="0 0 16 16"
       aria-hidden="true"
       focusable="false"
-      class="h-3.5 w-3.5 shrink-0 text-text-4 transition-transform duration-100 motion-reduce:transition-none {open ? 'rotate-180' : ''}"
+      class="h-3.5 w-3.5 shrink-0 text-text-4 transition-transform duration-100 motion-reduce:transition-none {open
+        ? 'rotate-180'
+        : ''}"
     >
-      <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <path
+        d="M4 6l4 4 4-4"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        fill="none"
+      />
     </svg>
   </button>
   {#if open}
@@ -124,9 +149,16 @@
           aria-selected={opt.value === value}
           data-active={idx === activeIdx ? 'true' : undefined}
           class="flex cursor-pointer items-center rounded-[5px] px-2.5 py-1.5 text-13 text-text-2 hover:bg-row-active hover:text-text-1 data-[active=true]:bg-row-active data-[active=true]:text-text-1 aria-selected:font-medium aria-selected:text-brand-05"
-          onmousedown={(e) => { e.preventDefault(); (() => pick(opt.value))(); }}
-          onmouseenter={() => { activeIdx = idx; }}
-        >{opt.label}</li>
+          onmousedown={(e) => {
+            e.preventDefault()
+            ;(() => pick(opt.value))()
+          }}
+          onmouseenter={() => {
+            activeIdx = idx
+          }}
+        >
+          {opt.label}
+        </li>
       {/each}
     </ul>
   {/if}

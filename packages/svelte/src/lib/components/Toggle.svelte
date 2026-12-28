@@ -1,9 +1,9 @@
 <script lang="ts">
   interface Props {
-    on?: boolean;
-    ariaLabel?: string | undefined;
-    ariaDescribedBy?: string | undefined;
-    ontoggle?: (payload: boolean) => void;
+    on?: boolean
+    ariaLabel?: string | undefined
+    ariaDescribedBy?: string | undefined
+    ontoggle?: (payload: boolean) => void
   }
 
   let {
@@ -11,10 +11,10 @@
     ariaLabel = undefined,
     ariaDescribedBy = undefined,
     ontoggle,
-  }: Props = $props();
+  }: Props = $props()
   function flip() {
-    on = !on;
-    ontoggle?.(on);
+    on = !on
+    ontoggle?.(on)
   }
 </script>
 

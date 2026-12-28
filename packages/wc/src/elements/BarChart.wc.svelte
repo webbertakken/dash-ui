@@ -1,13 +1,9 @@
-<svelte:options customElement={{ tag: "uni-bar-chart", extend: withShadowStyles }} />
+<svelte:options customElement={{ tag: 'uni-bar-chart', extend: withShadowStyles }} />
+
 <script>
-  import Original from '@w5-ui/svelte/components/BarChart.svelte';
-  import { withShadowStyles } from '../styled.ts';
-  let {
-    series = [],
-    labels = [],
-    height = 160,
-    ariaLabel = 'Bar chart'
-  } = $props();
+  import Original from '@w5-ui/svelte/components/BarChart.svelte'
+  import { withShadowStyles } from '../styled.ts'
+  let { series = [], labels = [], height = 160, ariaLabel = 'Bar chart' } = $props()
 </script>
 
 <Original {series} {labels} {height} {ariaLabel}>

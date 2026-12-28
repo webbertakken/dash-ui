@@ -1,10 +1,10 @@
 <script lang="ts">
   interface Props {
-    size?: 'sm' | 'md' | 'lg';
-    label?: string;
+    size?: 'sm' | 'md' | 'lg'
+    label?: string
   }
 
-  let { size = 'md', label = 'Loading' }: Props = $props();
+  let { size = 'md', label = 'Loading' }: Props = $props()
 
   // Pre-compose so Tailwind's scanner picks up every variant. Tailwind's
   // `animate-spin` is `animation: spin 1s linear infinite` (rotate 360deg);
@@ -14,7 +14,7 @@
     sm: 'h-2.5 w-2.5 border-[1.5px]',
     md: 'h-3.5 w-3.5 border-2',
     lg: 'h-5 w-5 border-2',
-  };
+  }
 </script>
 
 <span

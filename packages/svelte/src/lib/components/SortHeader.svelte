@@ -1,27 +1,21 @@
 <script lang="ts">
   interface Props {
-    sortKey: string;
-    activeKey?: string | null;
-    dir?: 'asc' | 'desc';
-    children?: import('svelte').Snippet;
-    onsort?: (payload: string) => void;
+    sortKey: string
+    activeKey?: string | null
+    dir?: 'asc' | 'desc'
+    children?: import('svelte').Snippet
+    onsort?: (payload: string) => void
   }
 
-  let {
-    sortKey,
-    activeKey = null,
-    dir = 'asc',
-    children,
-    onsort,
-  }: Props = $props();
+  let { sortKey, activeKey = null, dir = 'asc', children, onsort }: Props = $props()
 
-  let active = $derived(activeKey === sortKey);
+  let active = $derived(activeKey === sortKey)
   let ariaSort = $derived(
     (active ? (dir === 'asc' ? 'ascending' : 'descending') : 'none') as
       | 'ascending'
       | 'descending'
       | 'none',
-  );
+  )
 </script>
 
 <th scope="col" aria-sort={ariaSort}>

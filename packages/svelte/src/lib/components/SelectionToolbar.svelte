@@ -1,29 +1,23 @@
 <script module lang="ts">
   export interface SelectionToolbarAction {
-    label: string;
-    onClick: () => void;
-    variant?: 'default' | 'danger';
+    label: string
+    onClick: () => void
+    variant?: 'default' | 'danger'
   }
 </script>
 
 <script lang="ts">
-  import CloseIcon from '../icons/CloseIcon.svelte';
+  import CloseIcon from '../icons/CloseIcon.svelte'
 
   interface Props {
-    count: number;
-    actions?: SelectionToolbarAction[];
-    onClear: () => void;
-    ariaLabel?: string;
-    children?: import('svelte').Snippet;
+    count: number
+    actions?: SelectionToolbarAction[]
+    onClear: () => void
+    ariaLabel?: string
+    children?: import('svelte').Snippet
   }
 
-  let {
-    count,
-    actions = [],
-    onClear,
-    ariaLabel = 'Selection actions',
-    children,
-  }: Props = $props();
+  let { count, actions = [], onClear, ariaLabel = 'Selection actions', children }: Props = $props()
 </script>
 
 {#if count > 0}

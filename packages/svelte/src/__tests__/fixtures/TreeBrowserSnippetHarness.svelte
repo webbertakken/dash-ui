@@ -1,9 +1,9 @@
 <script lang="ts">
-  import TreeBrowser from '../../lib/components/TreeBrowser.svelte'
   import type {
     TreeBrowserCollection,
     TreeBrowserItem,
   } from '../../lib/components/tree-browser-model'
+  import TreeBrowser from '../../lib/components/TreeBrowser.svelte'
 
   interface Props {
     collections: Record<string, TreeBrowserCollection>

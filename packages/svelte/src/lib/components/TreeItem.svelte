@@ -1,27 +1,27 @@
 <script module lang="ts">
   export interface TreeNode {
-    id: string;
-    label: string;
-    meta?: string;
-    children?: TreeNode[];
+    id: string
+    label: string
+    meta?: string
+    children?: TreeNode[]
   }
 </script>
 
 <script lang="ts">
-  import TreeItem from './TreeItem.svelte';
+  import TreeItem from './TreeItem.svelte'
 
   interface Props {
-    node: TreeNode;
-    expanded: Set<string>;
-    selected: string | undefined;
-    focusedId: string;
+    node: TreeNode
+    expanded: Set<string>
+    selected: string | undefined
+    focusedId: string
   }
 
-  let { node, expanded, selected, focusedId }: Props = $props();
+  let { node, expanded, selected, focusedId }: Props = $props()
 
-  let hasChildren = $derived(!!node.children?.length);
-  let isExpanded = $derived(expanded.has(node.id));
-  let isSelected = $derived(selected === node.id);
+  let hasChildren = $derived(!!node.children?.length)
+  let isExpanded = $derived(expanded.has(node.id))
+  let isSelected = $derived(selected === node.id)
 </script>
 
 <li
@@ -41,7 +41,9 @@
         viewBox="0 0 12 12"
         fill="none"
         aria-hidden="true"
-        class="h-3 w-3 shrink-0 text-text-4 transition-transform duration-100 motion-reduce:transition-none {isExpanded ? 'rotate-90' : ''}"
+        class="h-3 w-3 shrink-0 text-text-4 transition-transform duration-100 motion-reduce:transition-none {isExpanded
+          ? 'rotate-90'
+          : ''}"
       >
         <path
           d="M4 2l4 4-4 4"
@@ -60,12 +62,7 @@
   {#if hasChildren && isExpanded && node.children}
     <ul role="group" class="m-0 list-none pl-4">
       {#each node.children as child (child.id)}
-        <TreeItem
-          node={child}
-          {expanded}
-          {selected}
-          {focusedId}
-        />
+        <TreeItem node={child} {expanded} {selected} {focusedId} />
       {/each}
     </ul>
   {/if}

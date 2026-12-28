@@ -1,15 +1,15 @@
 <script module lang="ts">
-  let counter = 0;
+  let counter = 0
 </script>
 
 <script lang="ts">
   interface Props {
-    label?: string | undefined;
-    value?: number;
-    maxHours?: number;
-    disabled?: boolean;
-    class?: string;
-    onchange?: (payload: number) => void;
+    label?: string | undefined
+    value?: number
+    maxHours?: number
+    disabled?: boolean
+    class?: string
+    onchange?: (payload: number) => void
   }
 
   let {
@@ -19,81 +19,86 @@
     disabled = false,
     class: className = '',
     onchange,
-  }: Props = $props();
-  const uid = `dash-ui-dur-${++counter}`;
+  }: Props = $props()
+  const uid = `dash-ui-dur-${++counter}`
 
   function toHMS(secs: number): [number, number, number] {
-    const t = Math.max(0, secs);
-    return [Math.floor(t / 3600), Math.floor((t % 3600) / 60), t % 60];
+    const t = Math.max(0, secs)
+    return [Math.floor(t / 3600), Math.floor((t % 3600) / 60), t % 60]
   }
 
   function fromHMS(h: number, m: number, s: number): number {
-    return h * 3600 + m * 60 + s;
+    return h * 3600 + m * 60 + s
   }
 
   function pad(n: number): string {
-    return String(n).padStart(2, '0');
+    return String(n).padStart(2, '0')
   }
 
-  let [hours, minutes, seconds] = $derived(toHMS(value));
+  let [hours, minutes, seconds] = $derived(toHMS(value))
 
   let inputs: [HTMLInputElement | null, HTMLInputElement | null, HTMLInputElement | null] = $state([
-    null, null, null,
-  ]);
+    null,
+    null,
+    null,
+  ])
 
   function focusAt(i: number) {
-    const el = inputs[i];
-    if (el) { el.focus(); el.select(); }
+    const el = inputs[i]
+    if (el) {
+      el.focus()
+      el.select()
+    }
   }
 
   function commit(h: number, m: number, s: number) {
-    value = fromHMS(Math.min(maxHours, h), m, s);
-    onchange?.(value);
+    value = fromHMS(Math.min(maxHours, h), m, s)
+    onchange?.(value)
   }
 
   function handleKey(field: number, e: KeyboardEvent) {
-    const vals: [number, number, number] = [hours, minutes, seconds];
-    const maxes = [maxHours, 59, 59];
+    const vals: [number, number, number] = [hours, minutes, seconds]
+    const maxes = [maxHours, 59, 59]
     if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      vals[field] = vals[field] >= maxes[field] ? 0 : vals[field] + 1;
-      commit(...vals);
+      e.preventDefault()
+      vals[field] = vals[field] >= maxes[field] ? 0 : vals[field] + 1
+      commit(...vals)
     } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      vals[field] = vals[field] <= 0 ? maxes[field] : vals[field] - 1;
-      commit(...vals);
+      e.preventDefault()
+      vals[field] = vals[field] <= 0 ? maxes[field] : vals[field] - 1
+      commit(...vals)
     } else if ((e.key === ':' || e.key === 'ArrowRight') && field < 2) {
-      e.preventDefault();
-      focusAt(field + 1);
+      e.preventDefault()
+      focusAt(field + 1)
     } else if (e.key === 'ArrowLeft' && field > 0) {
-      e.preventDefault();
-      focusAt(field - 1);
+      e.preventDefault()
+      focusAt(field - 1)
     }
   }
 
   function handleInput(field: number, e: Event) {
-    const raw = (e.currentTarget as HTMLInputElement).value;
-    if (!/^\d{0,2}$/.test(raw)) return;
-    const n = parseInt(raw, 10);
-    if (isNaN(n)) return;
-    const maxes = [maxHours, 59, 59];
-    const updated: [number, number, number] = [hours, minutes, seconds];
-    updated[field] = Math.min(maxes[field], n);
-    commit(...updated);
-    if (raw.length === 2 && field < 2) setTimeout(() => focusAt(field + 1), 0);
+    const raw = (e.currentTarget as HTMLInputElement).value
+    if (!/^\d{0,2}$/.test(raw)) return
+    const n = parseInt(raw, 10)
+    if (isNaN(n)) return
+    const maxes = [maxHours, 59, 59]
+    const updated: [number, number, number] = [hours, minutes, seconds]
+    updated[field] = Math.min(maxes[field], n)
+    commit(...updated)
+    if (raw.length === 2 && field < 2) setTimeout(() => focusAt(field + 1), 0)
   }
 
   const FIELDS = [
     { idx: 0, ariaLabel: 'Hours' },
     { idx: 1, ariaLabel: 'Minutes' },
     { idx: 2, ariaLabel: 'Seconds' },
-  ];
+  ]
 
-  let fieldVals = $derived([hours, minutes, seconds]);
-  let fieldMaxes = $derived([maxHours, 59, 59]);
+  let fieldVals = $derived([hours, minutes, seconds])
+  let fieldMaxes = $derived([maxHours, 59, 59])
 
   const FIELD_CLS =
-    'w-9 border-0 bg-transparent p-0 text-center font-mono text-13 text-text-1 outline-none';
+    'w-9 border-0 bg-transparent p-0 text-center font-mono text-13 text-text-1 outline-none'
 </script>
 
 <div class={className}>

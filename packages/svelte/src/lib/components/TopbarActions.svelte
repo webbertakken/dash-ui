@@ -1,21 +1,21 @@
 <script lang="ts">
-  import IconButton from './IconButton.svelte';
-  import Tooltip from './Tooltip.svelte';
-  import Avatar from './Avatar.svelte';
-  import SearchIcon from '../icons/SearchIcon.svelte';
-  import UpdatesIcon from '../icons/UpdatesIcon.svelte';
-  import BellIcon from '../icons/BellIcon.svelte';
-  import HelpIcon from '../icons/HelpIcon.svelte';
+  import BellIcon from '../icons/BellIcon.svelte'
+  import HelpIcon from '../icons/HelpIcon.svelte'
+  import SearchIcon from '../icons/SearchIcon.svelte'
+  import UpdatesIcon from '../icons/UpdatesIcon.svelte'
+  import Avatar from './Avatar.svelte'
+  import IconButton from './IconButton.svelte'
+  import Tooltip from './Tooltip.svelte'
 
   interface Props {
     /** Avatar initials shown in the trailing account chip. */
-    initials?: string;
+    initials?: string
     /** Unread count surfaced via the bell `aria-label` and the red dot
      * overlay. `0` hides the dot. */
-    notificationCount?: number;
+    notificationCount?: number
   }
 
-  let { initials = 'MS', notificationCount = 1 }: Props = $props();
+  let { initials = 'MS', notificationCount = 1 }: Props = $props()
 </script>
 
 <!--
@@ -32,13 +32,15 @@
   Topbar keeps the search / bell / avatar rhythm the reference dashboard
   ships without copying classes, icons, or the inline notif span.
 -->
-<Tooltip label="Search" placement="bottom"><IconButton aria-label="Search"><SearchIcon /></IconButton></Tooltip>
-<Tooltip label="Updates" placement="bottom"><IconButton aria-label="Updates"><UpdatesIcon /></IconButton></Tooltip>
+<Tooltip label="Search" placement="bottom">
+  <IconButton aria-label="Search"><SearchIcon /></IconButton>
+</Tooltip>
+<Tooltip label="Updates" placement="bottom">
+  <IconButton aria-label="Updates"><UpdatesIcon /></IconButton>
+</Tooltip>
 <Tooltip label="Notifications" placement="bottom">
   <IconButton
-    aria-label={notificationCount > 0
-      ? `Notifications, ${notificationCount} new`
-      : 'Notifications'}
+    aria-label={notificationCount > 0 ? `Notifications, ${notificationCount} new` : 'Notifications'}
     class="relative"
   >
     <BellIcon />
@@ -50,5 +52,7 @@
     {/if}
   </IconButton>
 </Tooltip>
-<Tooltip label="Help" placement="bottom"><IconButton aria-label="Help"><HelpIcon /></IconButton></Tooltip>
-<Avatar initials={initials} size="sm" alt="Account, {initials}" class="ml-1" />
+<Tooltip label="Help" placement="bottom">
+  <IconButton aria-label="Help"><HelpIcon /></IconButton>
+</Tooltip>
+<Avatar {initials} size="sm" alt="Account, {initials}" class="ml-1" />

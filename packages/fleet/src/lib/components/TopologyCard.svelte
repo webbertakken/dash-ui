@@ -6,10 +6,10 @@
    * (consumer-supplied via the layout's `cardExtras`).
    */
   import { Handle, Position } from '@xyflow/svelte'
-  import type { Status } from '../types.ts'
   import type { CardChip } from '../topology-layout.ts'
-  import KindIcon from './KindIcon.svelte'
+  import type { Status } from '../types.ts'
   import type { Component } from '../types.ts'
+  import KindIcon from './KindIcon.svelte'
 
   let {
     data,
@@ -65,8 +65,10 @@
     </span>
     <span
       class="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-13 font-semibold text-text-1"
-      title={data.component.label}>{data.component.label}</span
+      title={data.component.label}
     >
+      {data.component.label}
+    </span>
     {#if openUrl}
       <a
         href={openUrl}
@@ -110,10 +112,7 @@
   </div>
 
   {#if chips.length > 0}
-    <ul
-      class="m-0 flex list-none flex-wrap items-center gap-1 p-0"
-      aria-label="Instances"
-    >
+    <ul class="m-0 flex list-none flex-wrap items-center gap-1 p-0" aria-label="Instances">
       {#each visibleChips as chip, i (i)}
         <li
           data-testid={`card-chip-${i}`}

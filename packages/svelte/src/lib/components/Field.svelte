@@ -1,16 +1,16 @@
 <script module lang="ts">
-  let counter = 0;
+  let counter = 0
 </script>
 
 <script lang="ts">
   interface Props {
-    label: string;
-    value?: string;
-    id?: string | undefined;
-    error?: string | undefined;
-    required?: boolean;
-    hint?: string | undefined;
-    children?: import('svelte').Snippet;
+    label: string
+    value?: string
+    id?: string | undefined
+    error?: string | undefined
+    required?: boolean
+    hint?: string | undefined
+    children?: import('svelte').Snippet
   }
 
   let {
@@ -21,17 +21,17 @@
     required = false,
     hint = undefined,
     children,
-  }: Props = $props();
+  }: Props = $props()
   // svelte-ignore state_referenced_locally
-  const inputId = id ?? `dash-ui-field-${++counter}`;
-  let errorId = $derived(error ? `${inputId}-error` : undefined);
-  let hintId = $derived(hint ? `${inputId}-hint` : undefined);
-  let describedBy = $derived([hintId, errorId].filter(Boolean).join(' ') || undefined);
+  const inputId = id ?? `dash-ui-field-${++counter}`
+  let errorId = $derived(error ? `${inputId}-error` : undefined)
+  let hintId = $derived(hint ? `${inputId}-hint` : undefined)
+  let describedBy = $derived([hintId, errorId].filter(Boolean).join(' ') || undefined)
 </script>
 
 <div class="mb-3 flex flex-col gap-1.5">
   <label for={inputId} class="text-12 font-medium text-text-3">
-    {label}{#if required}<span class="text-status-danger" aria-hidden="true"> *</span>{/if}
+    {label}{#if required}<span class="text-status-danger" aria-hidden="true">*</span>{/if}
   </label>
   {#if hint}
     <div class="text-12 text-text-3" id={hintId}>{hint}</div>

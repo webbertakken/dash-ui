@@ -1,22 +1,22 @@
 <script module lang="ts">
   export interface CommandItem {
-    id: string;
-    label: string;
-    group?: string;
-    shortcut?: string;
+    id: string
+    label: string
+    group?: string
+    shortcut?: string
   }
 </script>
 
 <script lang="ts">
-  import { tick } from 'svelte';
-  import Kbd from './Kbd.svelte';
+  import { tick } from 'svelte'
+  import Kbd from './Kbd.svelte'
 
   interface Props {
-    open?: boolean;
-    items?: CommandItem[];
-    placeholder?: string;
-    onselect?: (payload: string) => void;
-    onclose?: () => void;
+    open?: boolean
+    items?: CommandItem[]
+    placeholder?: string
+    onselect?: (payload: string) => void
+    onclose?: () => void
   }
 
   let {
@@ -25,68 +25,68 @@
     placeholder = 'Search pages and actions…',
     onselect,
     onclose,
-  }: Props = $props();
-  let query = $state('');
-  let activeIdx = $state(0);
-  let inputEl = $state<HTMLInputElement | undefined>(undefined);
-  const listboxId = `cp-list-${Math.random().toString(36).slice(2)}`;
+  }: Props = $props()
+  let query = $state('')
+  let activeIdx = $state(0)
+  let inputEl = $state<HTMLInputElement | undefined>(undefined)
+  const listboxId = `cp-list-${Math.random().toString(36).slice(2)}`
 
   let filtered = $derived(
     query.trim() === ''
       ? items
       : items.filter((i) => i.label.toLowerCase().includes(query.toLowerCase())),
-  );
+  )
 
   let grouped = $derived(
     filtered.reduce(
       (acc, item) => {
-        const g = item.group ?? '';
-        const found = acc.find((a: { group: string }) => a.group === g);
-        if (found) found.items.push(item);
-        else acc.push({ group: g, items: [item] });
-        return acc;
+        const g = item.group ?? ''
+        const found = acc.find((a: { group: string }) => a.group === g)
+        if (found) found.items.push(item)
+        else acc.push({ group: g, items: [item] })
+        return acc
       },
       [] as { group: string; items: CommandItem[] }[],
     ),
-  );
+  )
 
   $effect(() => {
     if (open) {
-      query = '';
-      activeIdx = 0;
-      tick().then(() => inputEl?.focus());
+      query = ''
+      activeIdx = 0
+      tick().then(() => inputEl?.focus())
     }
-  });
+  })
 
   $effect(() => {
-    if (query !== undefined) activeIdx = 0;
-  });
+    if (query !== undefined) activeIdx = 0
+  })
 
   function handleKey(e: KeyboardEvent) {
     if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      activeIdx = Math.min(activeIdx + 1, filtered.length - 1);
+      e.preventDefault()
+      activeIdx = Math.min(activeIdx + 1, filtered.length - 1)
     } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      activeIdx = Math.max(activeIdx - 1, 0);
+      e.preventDefault()
+      activeIdx = Math.max(activeIdx - 1, 0)
     } else if (e.key === 'Enter') {
-      e.preventDefault();
-      const item = filtered[activeIdx];
-      if (item) commit(item.id);
+      e.preventDefault()
+      const item = filtered[activeIdx]
+      if (item) commit(item.id)
     } else if (e.key === 'Escape') {
-      e.preventDefault();
-      onclose?.();
+      e.preventDefault()
+      onclose?.()
     }
   }
 
   function commit(id: string) {
-    onselect?.(id);
-    onclose?.();
-    query = '';
+    onselect?.(id)
+    onclose?.()
+    query = ''
   }
 
   function handleBackdrop(e: MouseEvent) {
-    if (e.target === e.currentTarget) onclose?.();
+    if (e.target === e.currentTarget) onclose?.()
   }
 </script>
 
@@ -133,7 +133,11 @@
           onkeydown={handleKey}
           class="min-w-0 flex-1 border-0 bg-transparent text-[15px] leading-none text-text-1 outline-none placeholder:text-text-4"
         />
-        <span class="shrink-0 whitespace-nowrap rounded border border-border-2 bg-row-active px-1.5 py-0.5 text-[10px] text-text-4">Esc</span>
+        <span
+          class="shrink-0 whitespace-nowrap rounded border border-border-2 bg-row-active px-1.5 py-0.5 text-[10px] text-text-4"
+        >
+          Esc
+        </span>
       </div>
       <ul
         id={listboxId}
@@ -142,12 +146,18 @@
         class="m-0 max-h-[360px] list-none overflow-y-auto p-1.5"
       >
         {#if filtered.length === 0}
-          <li class="list-none p-6 text-center text-13 text-text-4">No results for &ldquo;{query}&rdquo;</li>
+          <li class="list-none p-6 text-center text-13 text-text-4">
+            No results for &ldquo;{query}&rdquo;
+          </li>
         {:else}
           {#each grouped as { group, items: groupItems }}
             <li role="presentation">
               {#if group}
-                <div class="px-2.5 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.06em] text-text-4">{group}</div>
+                <div
+                  class="px-2.5 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.06em] text-text-4"
+                >
+                  {group}
+                </div>
               {/if}
               {#each groupItems as item}
                 {@const idx = filtered.indexOf(item)}
@@ -163,7 +173,10 @@
                 >
                   {item.label}
                   {#if item.shortcut}
-                    <span class="ml-auto shrink-0" aria-label={item.shortcut.replace(/\+/g, ' then ')}>
+                    <span
+                      class="ml-auto shrink-0"
+                      aria-label={item.shortcut.replace(/\+/g, ' then ')}
+                    >
                       <Kbd keys={item.shortcut} />
                     </span>
                   {/if}

@@ -1,14 +1,14 @@
 <script lang="ts">
   interface Props {
-    dir: 'up' | 'down' | 'flat';
-    class?: string;
-    children?: import('svelte').Snippet;
+    dir: 'up' | 'down' | 'flat'
+    class?: string
+    children?: import('svelte').Snippet
   }
 
-  let { dir, class: className = '', children }: Props = $props();
+  let { dir, class: className = '', children }: Props = $props()
 
-  let deltaClass = $derived(dir === 'flat' ? '' : `delta-${dir}`);
-  let merged = $derived(`${deltaClass} ${className}`.trim());
+  let deltaClass = $derived(dir === 'flat' ? '' : `delta-${dir}`)
+  let merged = $derived(`${deltaClass} ${className}`.trim())
 </script>
 
 <!--
@@ -19,7 +19,7 @@
   equivalent of `<span class="delta-up | delta-down">` from
   @w5-ui/tokens/dashboard.css.
 -->
-<span class="sr-only">Trend: </span>
+<span class="sr-only">Trend:</span>
 <span class={merged || undefined}>
   {@render children?.()}
 </span>

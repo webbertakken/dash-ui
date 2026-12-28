@@ -1,15 +1,15 @@
 <script module lang="ts">
-  let counter = 0;
+  let counter = 0
 </script>
 
 <script lang="ts">
   interface Props {
-    label: string;
-    value?: number;
-    max?: number;
-    readOnly?: boolean;
-    size?: 'sm' | 'md';
-    onChange?: ((v: number) => void) | undefined;
+    label: string
+    value?: number
+    max?: number
+    readOnly?: boolean
+    size?: 'sm' | 'md'
+    onChange?: ((v: number) => void) | undefined
   }
 
   let {
@@ -19,20 +19,20 @@
     readOnly = false,
     size = 'md',
     onChange = undefined,
-  }: Props = $props();
+  }: Props = $props()
 
-  const gid = `dash-ui-sr-${++counter}`;
-  let hovered = $state(0);
+  const gid = `dash-ui-sr-${++counter}`
+  let hovered = $state(0)
 
   function pick(star: number) {
-    value = star;
-    onChange?.(star);
+    value = star
+    onChange?.(star)
   }
 
   const STAR_SIZE: Record<NonNullable<Props['size']>, string> = {
     sm: 'h-[15px] w-[15px]',
     md: 'h-5 w-5',
-  };
+  }
 </script>
 
 {#if readOnly}
@@ -56,7 +56,9 @@
           aria-hidden="true"
           focusable="false"
         >
-          <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+          <polygon
+            points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"
+          />
         </svg>
       </span>
     {/each}
@@ -69,7 +71,9 @@
       {@const on = star <= (hovered || value)}
       <label
         for="{gid}-{star}"
-        class="group/star relative flex cursor-pointer items-center rounded-sm p-px transition-colors duration-100 {on ? 'text-status-warning' : 'text-white/[0.18]'} has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-05"
+        class="group/star relative flex cursor-pointer items-center rounded-sm p-px transition-colors duration-100 {on
+          ? 'text-status-warning'
+          : 'text-white/[0.18]'} has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand-05"
         onmouseenter={() => (hovered = star)}
         onmouseleave={() => (hovered = 0)}
       >
@@ -92,7 +96,9 @@
           aria-hidden="true"
           focusable="false"
         >
-          <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26" />
+          <polygon
+            points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"
+          />
         </svg>
       </label>
     {/each}

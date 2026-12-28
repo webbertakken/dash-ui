@@ -1,21 +1,20 @@
 <script module lang="ts">
   export interface MirroredBarItem {
-    label: string;
-    left: number;
-    right: number;
+    label: string
+    left: number
+    right: number
   }
 </script>
 
 <script lang="ts">
-
   interface Props {
-    items?: MirroredBarItem[];
-    leftLabel?: string;
-    rightLabel?: string;
-    leftColor?: string;
-    rightColor?: string;
-    unit?: string;
-    ariaLabel?: string;
+    items?: MirroredBarItem[]
+    leftLabel?: string
+    rightLabel?: string
+    leftColor?: string
+    rightColor?: string
+    unit?: string
+    ariaLabel?: string
   }
 
   let {
@@ -25,22 +24,22 @@
     leftColor = '#006FFF',
     rightColor = '#00C8C8',
     unit = '',
-    ariaLabel = 'Mirrored bar chart'
-  }: Props = $props();
+    ariaLabel = 'Mirrored bar chart',
+  }: Props = $props()
 
-  const VW = 340;
-  const LABEL_W = 80;
-  const PAD_T = 20;
-  const PAD_B = 8;
-  const ROW_H = 26;
-  const HALF_W = (VW - LABEL_W) / 2;
-  const CX = VW / 2;
+  const VW = 340
+  const LABEL_W = 80
+  const PAD_T = 20
+  const PAD_B = 8
+  const ROW_H = 26
+  const HALF_W = (VW - LABEL_W) / 2
+  const CX = VW / 2
 
-  let svgH = $derived(PAD_T + items.length * ROW_H + PAD_B);
-  let maxVal = $derived(Math.max(...items.flatMap((it) => [it.left, it.right]), 1));
+  let svgH = $derived(PAD_T + items.length * ROW_H + PAD_B)
+  let maxVal = $derived(Math.max(...items.flatMap((it) => [it.left, it.right]), 1))
 
   function bw(val: number): number {
-    return (val / maxVal) * HALF_W;
+    return (val / maxVal) * HALF_W
   }
 </script>
 
@@ -58,7 +57,9 @@
       font-size="9"
       text-anchor="end"
       font-family="inherit"
-    >{leftLabel}</text>
+    >
+      {leftLabel}
+    </text>
 
     <text
       x={CX + LABEL_W / 2 + 6}
@@ -67,12 +68,17 @@
       font-size="9"
       text-anchor="start"
       font-family="inherit"
-    >{rightLabel}</text>
+    >
+      {rightLabel}
+    </text>
 
     <line
-      x1={CX} y1={PAD_T - 4}
-      x2={CX} y2={PAD_T + items.length * ROW_H}
-      stroke="rgba(255,255,255,0.12)" stroke-width="1"
+      x1={CX}
+      y1={PAD_T - 4}
+      x2={CX}
+      y2={PAD_T + items.length * ROW_H}
+      stroke="rgba(255,255,255,0.12)"
+      stroke-width="1"
     />
 
     {#each items as item, i (i)}
@@ -108,7 +114,9 @@
           font-size="10"
           text-anchor="middle"
           font-family="inherit"
-        >{item.label}</text>
+        >
+          {item.label}
+        </text>
         {#if lw >= 28}
           <text
             x={CX - LABEL_W / 2 - lw + 4}
@@ -117,7 +125,9 @@
             font-size="9"
             text-anchor="start"
             font-family="inherit"
-          >{item.left}{unit}</text>
+          >
+            {item.left}{unit}
+          </text>
         {/if}
         {#if rw >= 28}
           <text
@@ -127,7 +137,9 @@
             font-size="9"
             text-anchor="end"
             font-family="inherit"
-          >{item.right}{unit}</text>
+          >
+            {item.right}{unit}
+          </text>
         {/if}
       </g>
     {/each}

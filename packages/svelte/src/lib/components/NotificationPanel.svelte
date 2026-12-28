@@ -1,27 +1,27 @@
 <script module lang="ts">
-  export type NotifType = 'alarm' | 'system' | 'update';
-  export type NotifSeverity = 'danger' | 'warn' | 'info' | 'success';
+  export type NotifType = 'alarm' | 'system' | 'update'
+  export type NotifSeverity = 'danger' | 'warn' | 'info' | 'success'
   export interface Notification {
-    id: string;
-    type: NotifType;
-    severity?: NotifSeverity;
-    title: string;
-    description?: string;
-    time: string;
-    read: boolean;
+    id: string
+    type: NotifType
+    severity?: NotifSeverity
+    title: string
+    description?: string
+    time: string
+    read: boolean
   }
 </script>
 
 <script lang="ts">
-  import { onDestroy } from 'svelte';
-  import Tooltip from './Tooltip.svelte';
+  import { onDestroy } from 'svelte'
+  import Tooltip from './Tooltip.svelte'
 
   interface Props {
-    open?: boolean;
-    notifications?: Notification[];
-    onClose?: () => void;
-    onMarkRead?: ((id: string) => void) | undefined;
-    onMarkAllRead?: (() => void) | undefined;
+    open?: boolean
+    notifications?: Notification[]
+    onClose?: () => void
+    onMarkRead?: ((id: string) => void) | undefined
+    onMarkAllRead?: (() => void) | undefined
   }
 
   let {
@@ -30,68 +30,82 @@
     onClose = () => {},
     onMarkRead = undefined,
     onMarkAllRead = undefined,
-  }: Props = $props();
+  }: Props = $props()
 
-  let filter: 'all' | NotifType = $state('all');
-  let panelEl = $state<HTMLDivElement | undefined>(undefined);
-  let prevFocus: HTMLElement | null = $state(null);
+  let filter: 'all' | NotifType = $state('all')
+  let panelEl = $state<HTMLDivElement | undefined>(undefined)
+  let prevFocus: HTMLElement | null = $state(null)
 
   const SEV_COLOR: Record<string, string> = {
     danger: '#F03A3A',
     warn: '#F5A623',
     info: '#006FFF',
     success: '#00B070',
-  };
+  }
 
   const TYPE_LABEL: Record<string, string> = {
     all: 'All',
     alarm: 'Alarm',
     system: 'System',
     update: 'Update',
-  };
-
-  function setFilter(f: string) {
-    filter = f as 'all' | NotifType;
   }
 
-  let unread = $derived(notifications.filter((n) => !n.read).length);
-  let filtered = $derived(filter === 'all' ? notifications : notifications.filter((n) => n.type === filter));
+  function setFilter(f: string) {
+    filter = f as 'all' | NotifType
+  }
+
+  let unread = $derived(notifications.filter((n) => !n.read).length)
+  let filtered = $derived(
+    filter === 'all' ? notifications : notifications.filter((n) => n.type === filter),
+  )
 
   const FOCUSABLE =
-    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+    'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'
 
   function trapFocus(e: KeyboardEvent) {
-    if (!panelEl) return;
-    if (e.key === 'Escape') { onClose(); return; }
-    if (e.key !== 'Tab') return;
-    const items = Array.from(panelEl.querySelectorAll<HTMLElement>(FOCUSABLE));
-    if (!items.length) { e.preventDefault(); return; }
-    const f = items[0]!, l = items[items.length - 1]!;
-    const active = document.activeElement;
-    if (e.shiftKey && active === f) { e.preventDefault(); l.focus(); }
-    else if (!e.shiftKey && active === l) { e.preventDefault(); f.focus(); }
+    if (!panelEl) return
+    if (e.key === 'Escape') {
+      onClose()
+      return
+    }
+    if (e.key !== 'Tab') return
+    const items = Array.from(panelEl.querySelectorAll<HTMLElement>(FOCUSABLE))
+    if (!items.length) {
+      e.preventDefault()
+      return
+    }
+    const f = items[0]!,
+      l = items[items.length - 1]!
+    const active = document.activeElement
+    if (e.shiftKey && active === f) {
+      e.preventDefault()
+      l.focus()
+    } else if (!e.shiftKey && active === l) {
+      e.preventDefault()
+      f.focus()
+    }
   }
 
   $effect(() => {
     if (open) {
-      prevFocus = document.activeElement as HTMLElement | null;
+      prevFocus = document.activeElement as HTMLElement | null
       setTimeout(() => {
-        if (!panelEl) return;
-        const first = panelEl.querySelector<HTMLElement>(FOCUSABLE);
-        (first ?? panelEl)?.focus();
-      }, 0);
-      window.addEventListener('keydown', trapFocus);
+        if (!panelEl) return
+        const first = panelEl.querySelector<HTMLElement>(FOCUSABLE)
+        ;(first ?? panelEl)?.focus()
+      }, 0)
+      window.addEventListener('keydown', trapFocus)
     } else {
-      window.removeEventListener('keydown', trapFocus);
-      prevFocus?.focus?.();
+      window.removeEventListener('keydown', trapFocus)
+      prevFocus?.focus?.()
     }
-  });
+  })
 
   onDestroy(() => {
-    window.removeEventListener('keydown', trapFocus);
-  });
+    window.removeEventListener('keydown', trapFocus)
+  })
 
-  let titleId = 'np-title-' + Math.random().toString(36).slice(2);
+  let titleId = 'np-title-' + Math.random().toString(36).slice(2)
 </script>
 
 <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
@@ -115,7 +129,12 @@
       <h2 id={titleId} class="m-0 flex items-center gap-2 text-15 font-semibold text-text-1">
         Notifications
         {#if unread > 0}
-          <span class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-fill px-1.5 text-11 font-bold text-primary-fill-fg tabular-nums" aria-label={`${unread} unread`}>{unread}</span>
+          <span
+            class="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-fill px-1.5 text-11 font-bold text-primary-fill-fg tabular-nums"
+            aria-label={`${unread} unread`}
+          >
+            {unread}
+          </span>
         {/if}
       </h2>
       <div class="flex items-center gap-1.5">
@@ -124,7 +143,9 @@
             type="button"
             class="cursor-pointer rounded border-0 bg-transparent px-1.5 py-0.5 text-11 text-brand-05 hover:text-status-info focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-05"
             onclick={onMarkAllRead}
-          >Mark all read</button>
+          >
+            Mark all read
+          </button>
         {/if}
         <button
           type="button"
@@ -133,7 +154,9 @@
           onclick={onClose}
         >
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06z"/>
+            <path
+              d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06z"
+            />
           </svg>
         </button>
       </div>
@@ -181,7 +204,11 @@
             {#if n.description}
               <p class="m-0 mt-0.5 text-12 text-text-3">{n.description}</p>
             {/if}
-            <span class="mt-1 inline-block rounded bg-row-active px-1.5 py-0.5 text-[10px] uppercase tracking-[0.05em] text-text-4">{TYPE_LABEL[n.type]}</span>
+            <span
+              class="mt-1 inline-block rounded bg-row-active px-1.5 py-0.5 text-[10px] uppercase tracking-[0.05em] text-text-4"
+            >
+              {TYPE_LABEL[n.type]}
+            </span>
           </div>
           {#if !n.read && onMarkRead}
             <Tooltip label="Mark as read" placement="left" class="shrink-0">
@@ -190,7 +217,9 @@
                 aria-label={`Mark as read: ${n.title}`}
                 class="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded border-0 bg-transparent text-status-success hover:bg-status-success/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-05"
                 onclick={() => onMarkRead?.(n.id)}
-              >&#10003;</button>
+              >
+                &#10003;
+              </button>
             </Tooltip>
           {/if}
         </div>

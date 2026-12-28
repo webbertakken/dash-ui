@@ -1,7 +1,8 @@
-<svelte:options customElement={{ tag: "uni-stat", extend: withShadowStyles }} />
+<svelte:options customElement={{ tag: 'uni-stat', extend: withShadowStyles }} />
+
 <script>
-  import Original from '@w5-ui/svelte/components/Stat.svelte';
-  import { withShadowStyles } from '../styled.ts';
+  import Original from '@w5-ui/svelte/components/Stat.svelte'
+  import { withShadowStyles } from '../styled.ts'
   let {
     label = undefined,
     value = '',
@@ -10,8 +11,8 @@
     delta = undefined,
     deltaDir = 'neutral',
     span = undefined,
-    color = undefined
-  } = $props();
+    color = undefined,
+  } = $props()
 </script>
 
 <Original {label} {value} {unit} {sub} {delta} {deltaDir} {span} {color}>

@@ -17,7 +17,12 @@ yarn add @w5-ui/svelte
 
 <AppLayout pageLabel="Dashboard">
   <Topbar slot="topbar" siteName="HQ" activeApp="system" />
-  <Sidebar slot="sidebar" sections={SECTIONS} activeId={page} on:change={(e) => (page = e.detail)} />
+  <Sidebar
+    slot="sidebar"
+    sections={SECTIONS}
+    activeId={page}
+    on:change={(e) => (page = e.detail)}
+  />
 
   <PageHeader title="Dashboard" />
   <div class="grid">
@@ -25,9 +30,7 @@ yarn add @w5-ui/svelte
     <Stat span={4} label="Clients" value="124" />
     <Stat span={4} label="Throughput" value="12.4" unit="Gbps" />
     <Card span={8}>
-      <h3>
-        Traffic <Pill variant="success">healthy</Pill>
-      </h3>
+      <h3>Traffic <Pill variant="success">healthy</Pill></h3>
     </Card>
     <Card span={4}>
       <h3>Top clients</h3>
@@ -89,10 +92,10 @@ subpath:
 
 ```svelte
 <script lang="ts">
+  import { portal } from '@w5-ui/svelte/actions/portal'
   import Button from '@w5-ui/svelte/components/Button.svelte'
   import type { ContextMenuEntry } from '@w5-ui/svelte/components/ContextMenu.svelte'
   import PlusIcon from '@w5-ui/svelte/icons/PlusIcon.svelte'
-  import { portal } from '@w5-ui/svelte/actions/portal'
 </script>
 ```
 
