@@ -102,9 +102,9 @@
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
-      class="w-[520px] max-w-[90vw] overflow-hidden rounded-xl border border-border-3 bg-bg-1 shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
+      class="flex max-h-[calc(100dvh-15vh-1rem)] w-[520px] max-w-[90vw] flex-col overflow-hidden rounded-xl border border-border-3 bg-bg-1 shadow-[0_24px_64px_rgba(0,0,0,0.6)]"
     >
-      <div class="flex items-center gap-2.5 border-b border-border-1 px-4 py-3">
+      <div class="flex shrink-0 items-center gap-2.5 border-b border-border-1 px-4 py-3">
         <svg
           class="shrink-0 text-text-4"
           width="16"
@@ -143,7 +143,7 @@
         id={listboxId}
         role="listbox"
         aria-label="Results"
-        class="m-0 max-h-[360px] list-none overflow-y-auto p-1.5"
+        class="m-0 max-h-[360px] min-h-0 list-none overflow-y-auto p-1.5"
       >
         {#if filtered.length === 0}
           <li class="list-none p-6 text-center text-13 text-text-4">

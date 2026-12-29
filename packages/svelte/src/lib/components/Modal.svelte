@@ -90,6 +90,9 @@
   consistency: backdrop is solid 55% black with 8px blur, modal panel is
   bg #141415 (neutral-09) with rgba(255,255,255,0.1) border, header +
   footer separators at rgba(255,255,255,0.06), footer surface at #0f0f10.
+
+  The panel never outgrows the window: its body scrolls, and the header and
+  footer stay. In a window too low for both, the panel scrolls as a whole.
 -->
 <div
   class="fixed inset-0 z-[60] items-center justify-center bg-black/55 backdrop-blur-lg
@@ -105,13 +108,13 @@
     bind:this={modalEl}
     class="{SIZE[
       size
-    ]} max-w-[90vw] overflow-hidden rounded-xl border border-border-2 bg-bg-1 shadow-modal"
+    ]} flex max-h-[calc(100dvh-2rem)] max-w-[90vw] flex-col overflow-hidden rounded-xl border border-border-2 bg-bg-1 shadow-modal [@media(max-height:20rem)]:overflow-y-auto"
     role="dialog"
     aria-modal="true"
     aria-labelledby={titleId}
     tabindex="-1"
   >
-    <div class="flex items-center justify-between border-b border-border-1 px-5 py-4">
+    <div class="flex shrink-0 items-center justify-between border-b border-border-1 px-5 py-4">
       <h2 id={titleId} class="m-0 text-16 font-semibold">{title}</h2>
       <Tooltip label="Close" placement="left">
         <IconButton aria-label="Close" onclick={() => (open = false)}>
@@ -119,9 +122,11 @@
         </IconButton>
       </Tooltip>
     </div>
-    <div class="px-5 py-4">{@render children?.()}</div>
+    <div class="relative min-h-0 overflow-y-auto px-5 py-4 [@media(max-height:20rem)]:shrink-0">
+      {@render children?.()}
+    </div>
     {#if footer}
-      <div class="flex justify-end gap-2 border-t border-border-1 bg-bg-0 px-5 py-3.5">
+      <div class="flex shrink-0 justify-end gap-2 border-t border-border-1 bg-bg-0 px-5 py-3.5">
         {@render footer?.()}
       </div>
     {/if}

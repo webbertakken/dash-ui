@@ -638,6 +638,7 @@ tbody tr:hover td {
 
 /* Modal CSS removed: see scoped Tailwind utilities in Modal.svelte. */
 .modal-f {
+  flex-shrink: 0;
   padding: 14px 20px;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
@@ -2978,8 +2979,11 @@ tr:hover .action-menu-trigger,
   padding-top: 15vh;
 }
 .cp-panel {
+  display: flex;
+  flex-direction: column;
   width: 520px;
   max-width: 90vw;
+  max-height: calc(100dvh - 15vh - 1rem);
   background: #141415;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
@@ -2988,6 +2992,7 @@ tr:hover .action-menu-trigger,
 }
 .cp-search {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 10px;
   padding: 12px 16px;
@@ -3020,6 +3025,7 @@ tr:hover .action-menu-trigger,
   flex-shrink: 0;
 }
 .cp-list {
+  min-height: 0;
   max-height: 360px;
   overflow-y: auto;
   padding: 6px;
@@ -4659,6 +4665,9 @@ tr:hover .action-menu-trigger,
   max-width: 400px;
 }
 .cd-body {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
   padding: 14px 20px;
   font-size: 13px;
   color: #a4a7b5;
@@ -6492,9 +6501,14 @@ tr:hover .action-menu-trigger,
 .backdrop.show {
   display: flex;
 }
+/* The panel never outgrows the window: its body scrolls, and the header and
+ * footer stay. */
 .modal {
+  display: flex;
+  flex-direction: column;
   width: 520px;
   max-width: 90vw;
+  max-height: calc(100dvh - 2rem);
   overflow: hidden;
   border-radius: 12px;
   border: 1px solid var(--border-2);
@@ -6517,6 +6531,7 @@ tr:hover .action-menu-trigger,
 }
 .modal-h {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--border-1);
@@ -6528,7 +6543,20 @@ tr:hover .action-menu-trigger,
   font-weight: 600;
 }
 .modal-b {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
   padding: 14px 20px;
+}
+/* In a window too low for the header and footer, the panel scrolls as a whole. */
+@media (max-height: 20rem) {
+  .modal {
+    overflow-y: auto;
+  }
+  .modal-b,
+  .cd-body {
+    flex-shrink: 0;
+  }
 }
 
 /* ---- Drawer (Drawer.tsx) --------------------------------------------- */

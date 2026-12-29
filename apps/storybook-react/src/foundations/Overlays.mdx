@@ -127,6 +127,9 @@ custom paddings — is the second biggest source of visual drift after page-grid
 | `Popover`        | `200–320px` × auto    | `10px 14px 8px` | `12px 14px`  | —              | `10px`            |
 | `CommandPalette` | `640px` × auto        | input row       | scroll list  | hint row       | `--radius-lg`     |
 
+`Modal`, `ConfirmDialog` and `CommandPalette` never outgrow the window: past that height their
+content scrolls, while the title and the buttons stay in sight.
+
 All overlays trap focus, restore it to the previously-focused element on close, close on `Escape`,
 and lock body scroll where appropriate. Don't reimplement any of that — it ships free with the
 component.
@@ -190,6 +193,8 @@ import { Modal, Field, Input, Button } from '@w5-ui/react'
   `<div style={{ padding }}>`**.
 - Action buttons go in `footer`, separated by the built-in `gap: 8px`. Primary action goes last
   (right-most), `ghost` cancel on its left.
+- The body is the only scrolling region. Don't add a second scroll container inside, and put what an
+  answer needs (a password, an error) in `footer`, beside the buttons.
 - Backdrop click closes the modal, but only if the mousedown started on the backdrop — clicks that
   begin inside the modal and drag out (selecting text, etc.) don't dismiss it.
 
