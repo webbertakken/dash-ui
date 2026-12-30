@@ -1,5 +1,11 @@
 # @w5-ui/tokens
 
+## 0.10.2
+
+### Patch Changes
+
+- [#154](https://github.com/webbertakken/dash-ui/pull/154) [`69cdadc`](https://github.com/webbertakken/dash-ui/commit/69cdadc8f162423a900f75248f0972262c677ba0) Thanks [@webbertakken](https://github.com/webbertakken)! - Modal, ConfirmDialog and CommandPalette never outgrow the window: their content scrolls, and the title and buttons stay in sight.
+
 ## 0.9.0
 
 ### Minor Changes
